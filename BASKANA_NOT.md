@@ -7,7 +7,7 @@ Web sitemizin genel altyapısı ve paneli hazır durumdadır. Sistemi kullanmaya
 ## 🔐 Yönetim Paneli Giriş Bilgileri
 
 - **Admin Paneli:** Sitenin yönetim paneline girmek için sağ üstteki veya menüdeki "Admin Girişi" ya da "Panel" bağlantısını kullanabilirsiniz.
-- **Şifre:** Yönetim paneli şifresi şu an geliştirme amaçlı olarak **`admin123`** olarak ayarlanmıştır. (Daha sonra güvenlik için değiştirilebilir).
+- **Şifre:** Canlı sitede giriş, Supabase'de oluşturulan yönetici hesabıyla yapılır. Supabase bağlı değilken site demo modundadır ve herhangi bir e-posta ile **`admin123`** kullanılır.
 - **Önemli Not:** Yönetim paneli **sadece bilgisayar (masaüstü) üzerinden** erişime açıktır. Telefondan panele giriş yapılması sistem tarafından engellenmiştir.
 
 ## 🛠️ Panelde Neler Yapabilirsiniz?
@@ -21,7 +21,8 @@ Panel üzerinden sitenin tüm dinamik içeriklerini yönetebilirsiniz:
 
 ## 📝 Eksik Olan ve Tamamlanması Gerekenler
 
-Sistem şu anda yayına alınmaya hazırdır, ancak birkaç entegrasyon işlemi kalmıştır:
+Yayına almadan önce tamamlanması gerekenler:
+- **Veritabanı (Supabase):** Proje açılmalı, `supabase/schema.sql` çalıştırılmalı ve ilk yönetici hesabı tanımlanmalı. Adımlar `SETUP.md` dosyasında.
 - **İletişim Formu (EmailJS):** Sitedeki iletişim formunun çalışması için bir e-posta hesabı bağlanması gerekiyor. Bu işlem için EmailJS servisi kullanılacak olup, sizin veya ekibinizin ücretsiz bir hesap açıp bilgileri sisteme girmesi gerekmektedir.
 - **Mail Order / Ödeme Altyapısı:** Şimdilik talimatınız doğrultusunda atlanmıştır. İleride sponsorluk veya aidat ödemeleri için entegre edilebilir.
 

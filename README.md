@@ -1,173 +1,121 @@
-# 🚀 SAVTEK - Savunma Teknolojileri Topluluğu Web Sitesi
+# SAVTEK
 
-Konya Teknik Üniversitesi Savunma Teknolojileri Topluluğu'nun resmi web sitesi.
+**Türkçe** | [English](README.en.md)
 
-## 📋 Özellikler
+Konya Teknik Üniversitesi Savunma Teknolojileri Topluluğu için geliştirdiğim web sitesi ve yönetim paneli.
 
-### ✨ Ana Özellikler
+[![SAVTEK tanıtım videosu](docs/tanitim.gif)](docs/savtek-tanitim.mp4)
 
-- 🎨 Modern ve responsive tasarım
-- 📱 Mobil uyumlu (admin panel desktop-only)
-- 🔐 Güvenli admin paneli
-- 📝 İçerik yönetim sistemi (CMS)
-- 📧 İletişim formu (EmailJS entegrasyonu)
-- 🔍 SEO optimizasyonu
-- ♿ Erişilebilirlik (WCAG uyumlu)
-- 🍪 KVKK uyumlu cookie consent
+Tam videoyu izlemek için görsele tıkla: [savtek-tanitim.mp4](docs/savtek-tanitim.mp4) (48 saniye).
 
-### 🛠️ Teknik Özellikler
+## Proje hakkında
 
-- ⚡ React 19 + Vite
-- 🎭 Framer Motion animasyonları
-- 🗺️ React Router v7
-- 📦 Code splitting ve lazy loading
-- 🔒 Güvenlik header'ları
-- 📊 Google Analytics entegrasyonu
-- 🖼️ Image optimization (WebP desteği)
+Savunma Teknolojileri Topluluğu'ndayken böyle bir siteye ihtiyaç vardı: takımları, etkinlikleri ve projeleri tek adreste anlatan, yeni üyelerin de başvurabildiği bir yer. Ben de bu siteyi geliştirdim.
 
-### 🔐 Admin Panel Özellikleri
+Topluluk sitelerinde içerik sürekli değişir. Bu yüzden siteyi bir yönetim paneliyle birlikte kurdum. Takım, etkinlik, duyuru ya da sponsor eklemek için koda dokunmak gerekmiyor; panelden kaydedilen içerik sitede yerini alıyor.
 
-- ✅ CRUD işlemleri (Takımlar, Etkinlikler, Ekip, Sponsorlar)
-- 📝 Admin log sistemi
-- 🗑️ Soft delete (geri alınabilir silme)
-- ☑️ Toplu işlemler (bulk operations)
-- 📋 İşlem geçmişi görüntüleme
+## Neler var?
 
-## 🚀 Hızlı Başlangıç
+- **Takımlar ve etkinlikler:** Her birinin kendi detay sayfası var; üyeler, projeler, program ve konuşmacılar burada yer alıyor.
+- **Başvuru formu:** Gönderilen başvurular yönetim paneline düşüyor, durumları oradan takip ediliyor.
+- **Yönetim paneli:** Takım, etkinlik, ekip, sponsor, galeri, proje, duyuru, başvuru ve doküman yönetimi. Yapılan işlemler kayıt altına alınıyor.
+- **Üye paneli:** Topluluk dokümanlarına giriş yaparak ulaşılıyor.
+- **Koyu tema ve telefon görünümü.** Yönetim paneli yalnızca bilgisayardan kullanılıyor.
 
-### Gereksinimler
+## Ekran görüntüleri
 
-- Node.js 18+
-- npm veya yarn
+Görüntülerdeki takım, kişi, etkinlik ve başvuru kayıtları örnektir.
 
-### Kurulum
+| | |
+| --- | --- |
+| **Ana sayfa**<br>![Ana sayfa](docs/ekran/anasayfa.webp) | **Öne çıkan takımlar**<br>![Öne çıkan takımlar](docs/ekran/one-cikan-takimlar.webp) |
+| **Takımlar**<br>![Takımlar](docs/ekran/takimlar.webp) | **Takım detayı**<br>![Takım detayı](docs/ekran/takim-detay.webp) |
+| **Etkinlikler**<br>![Etkinlikler](docs/ekran/etkinlikler.webp) | **Başvuru formu**<br>![Başvuru formu](docs/ekran/basvuru.webp) |
+| **Yönetim paneli**<br>![Yönetim paneli](docs/ekran/admin-panel.webp) | **Takım yönetimi**<br>![Takım yönetimi](docs/ekran/admin-takimlar.webp) |
+| **Gelen başvurular**<br>![Gelen başvurular](docs/ekran/admin-basvurular.webp) | **Koyu tema**<br>![Koyu tema](docs/ekran/koyu-tema.webp) |
 
-1. **Bağımlılıkları yükleyin:**
+<details>
+<summary>Diğer ekranlar</summary>
 
-   ```bash
-   npm install
-   ```
+| | |
+| --- | --- |
+| **Tanıtım bölümü**<br>![Tanıtım bölümü](docs/ekran/tanitim.webp) | **Hakkımızda**<br>![Hakkımızda](docs/ekran/hakkimizda.webp) |
+| **Etkinlik detayı**<br>![Etkinlik detayı](docs/ekran/etkinlik-detay.webp) | **Projeler**<br>![Projeler](docs/ekran/projeler.webp) |
+| **Galeri**<br>![Galeri](docs/ekran/galeri.webp) | **Ekip**<br>![Ekip](docs/ekran/ekip.webp) |
+| **Duyurular**<br>![Duyurular](docs/ekran/duyurular.webp) | **Yönetici girişi**<br>![Yönetici girişi](docs/ekran/admin-giris.webp) |
+| **Yeni takım formu**<br>![Yeni takım formu](docs/ekran/admin-yeni-takim.webp) | **Etkinlik yönetimi**<br>![Etkinlik yönetimi](docs/ekran/admin-etkinlikler.webp) |
+| **İşlem kayıtları**<br>![İşlem kayıtları](docs/ekran/admin-loglar.webp) | |
 
-2. **Environment variables oluşturun:**
+<img src="docs/ekran/mobil-anasayfa.webp" width="280" alt="Telefonda ana sayfa"> <img src="docs/ekran/mobil-takimlar.webp" width="280" alt="Telefonda takımlar">
 
-   ```bash
-   # .env dosyası oluşturun
-   VITE_EMAILJS_SERVICE_ID=your_service_id
-   VITE_EMAILJS_TEMPLATE_ID=your_template_id
-   VITE_EMAILJS_PUBLIC_KEY=your_public_key
-   VITE_ADMIN_PASSWORD=your_secure_password
-   VITE_GA_TRACKING_ID=G-XXXXXXXXXX
-   ```
+</details>
 
-3. **Development server'ı başlatın:**
+## Kullanılan teknolojiler
 
-   ```bash
-   npm run dev
-   ```
+React 19, Vite 7, React Router 7, Framer Motion, Supabase (veritabanı, giriş ve dosya saklama) ve EmailJS (iletişim formu).
 
-4. **Production build:**
-   ```bash
-   npm run build
-   ```
+## Kurulum
 
-## 🚀 Deployment
+Node.js 20.19 veya üzeri gerekir.
 
-### Vercel (Önerilen)
-
-1. GitHub repository'nizi Vercel'e bağlayın
-2. Environment variables ekleyin (Settings > Environment Variables)
-3. Otomatik deploy edilir - `vercel.json` hazır
-
-### Netlify
-
-1. GitHub repository'nizi Netlify'e bağlayın
-2. Build command: `npm run build`
-3. Publish directory: `dist`
-4. Environment variables ekleyin
-5. `public/_headers` otomatik kullanılır
-
-**Önemli:** Production'da `sitemap.xml` ve `robots.txt` içindeki domain'i güncelleyin!
-
-## 📚 Dokümantasyon
-
-- **[SETUP.md](./SETUP.md)** - Detaylı kurulum rehberi (EmailJS, Admin şifre, GA)
-
-## 🗂️ Proje Yapısı
-
-```
-savtek-site/
-├── public/              # Statik dosyalar
-│   ├── robots.txt      # SEO için
-│   ├── sitemap.xml     # SEO için
-│   └── _headers        # Netlify güvenlik header'ları
-├── src/
-│   ├── components/     # React component'leri
-│   ├── pages/          # Sayfa component'leri
-│   ├── styles/         # CSS dosyaları
-│   └── utils/          # Utility fonksiyonları
-├── vercel.json         # Vercel deployment config
-└── vite.config.js      # Vite yapılandırması
+```bash
+git clone https://github.com/aliugur1/savtek.git
+cd savtek
+npm ci
+npm run dev
 ```
 
-## 🔑 Önemli Notlar
+Site `http://localhost:5173` adresinde açılır.
 
-### Environment Variables
+### Demo modu
 
-- `.env` dosyasını **ASLA** Git'e commit etmeyin
-- Production'da güçlü bir admin şifresi kullanın
-- EmailJS bilgilerinizi [EmailJS](https://www.emailjs.com/)'den alın
+Supabase bağlı değilse site demo modunda çalışır ve her şeyi tarayıcının yerel deposunda tutar. İçerik boş başlar, panelden eklenir.
 
-### Admin Panel
+| Panel | Adres | Giriş |
+| --- | --- | --- |
+| Yönetim paneli | `/admin/login` | Herhangi bir e-posta ve `admin123` |
+| Üye paneli | `/giris` | `kaptan` ve `kaptan123` |
 
-- Admin panel sadece desktop'ta çalışır (mobilde engellenir)
-- Varsayılan demo şifre: `admin123` (sadece development'ta)
-- Production'da environment variable'dan şifre alınır
+Supabase bağlandığında bu girişler kapanır.
 
-### Deployment
+### Supabase ile kullanım
 
-- **Vercel:** `vercel.json` dosyası hazır
-- **Netlify:** `public/_headers` dosyası hazır
-- Her iki platform için güvenlik header'ları yapılandırılmış
+1. Supabase'de bir proje aç ve [`supabase/schema.sql`](supabase/schema.sql) dosyasını SQL Editor'de çalıştır. Dosya tekrar çalıştırılabilir.
+2. `.env.example` dosyasını `.env` olarak kopyala, `VITE_SUPABASE_URL` ve `VITE_SUPABASE_ANON_KEY` değerlerini yaz.
+3. Authentication bölümünden bir kullanıcı oluştur ve onu yönetici yap:
 
-## 🛡️ Güvenlik
+```sql
+insert into public.profiles (user_id, role)
+select id, 'admin' from auth.users where email = 'yonetici@ornek.com'
+on conflict (user_id) do update set role = 'admin';
+```
 
-- ✅ Content Security Policy (CSP) - `vercel.json` ve `public/_headers` hazır
-- ✅ X-Frame-Options, X-Content-Type-Options
-- ✅ Admin log sistemi
-- ✅ Soft delete (veri kaybını önler)
-- ✅ Environment variable ile şifre yönetimi
+## Ortam değişkenleri
 
-## 📊 SEO
+Hepsi isteğe bağlıdır.
 
-- ✅ Meta tags (title, description, keywords)
-- ✅ Open Graph tags
-- ✅ Twitter Card tags
-- ✅ robots.txt
-- ✅ sitemap.xml
-- ✅ Dinamik sayfa başlıkları
+| Değişken | Açıklama |
+| --- | --- |
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Supabase bağlantısı (boşsa demo modu) |
+| `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, `VITE_EMAILJS_PUBLIC_KEY` | İletişim formu |
+| `VITE_GA_TRACKING_ID` | Google Analytics; yalnızca ziyaretçi çerezleri kabul ederse yüklenir |
+| `VITE_ADMIN_PASSWORD` | Demo modundaki yönetici şifresi (varsayılan `admin123`) |
 
-## ♿ Erişilebilirlik
+`VITE_` ile başlayan değerler derlenen dosyalara gömülür ve herkes tarafından okunabilir. Buraya gizli bir anahtar ya da gerçek bir şifre yazma. `.env` dosyası commit edilmez.
 
-- ✅ WCAG 2.1 AA uyumluluğu
-- ✅ Keyboard navigation
-- ✅ Screen reader desteği
-- ✅ Skip to content link
-- ✅ Reduced motion desteği
-- ✅ High contrast mode desteği
+## Yayına alma
 
-## 📝 Lisans
+`npm run build` komutu siteyi `dist/` klasörüne derler. Vercel için `vercel.json`, Netlify için `public/_headers` ve `public/_redirects` hazırdır. Kendi alan adını kullanacaksan `index.html`, `public/sitemap.xml` ve `public/robots.txt` içindeki adresleri değiştir.
 
-© 2025 SAVTEK - Tüm hakları saklıdır.
+Ayrıntılı adımlar için: [SETUP.md](SETUP.md)
 
-## 📞 İletişim
+## Proje yapısı
 
-- **E-posta:** savtek@ktun.edu.tr
-- **Web:** [savtek.ktun.edu.tr](https://savtek.ktun.edu.tr)
-
----
-
-**Geliştirici Notları:**
-
-- Tüm özellikler production-ready
-- Site yayına hazır durumda
-- Detaylı kurulum için [SETUP.md](./SETUP.md) dosyasına bakın
+| Klasör | İçerik |
+| --- | --- |
+| `src/pages/` | Site, üye paneli ve yönetim paneli sayfaları |
+| `src/components/` | Ortak bileşenler |
+| `src/lib/` | Veri katmanı (Supabase ya da yerel depo) ve tema |
+| `src/styles/` | Sayfa stilleri ve tema değişkenleri |
+| `supabase/` | Veritabanı şeması ve erişim kuralları |
+| `docs/` | Tanıtım videosu ve ekran görüntüleri |

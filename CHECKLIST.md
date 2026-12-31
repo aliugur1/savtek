@@ -15,13 +15,14 @@ npm install
 Proje kök dizininde `.env` dosyası oluşturun:
 
 ```env
-# EmailJS (İletişim formu için ZORUNLU)
+# Supabase (Canlı site için ZORUNLU, boşsa demo modu)
+VITE_SUPABASE_URL=
+VITE_SUPABASE_ANON_KEY=
+
+# EmailJS (İletişim formu için)
 VITE_EMAILJS_SERVICE_ID=your_service_id
 VITE_EMAILJS_TEMPLATE_ID=your_template_id
 VITE_EMAILJS_PUBLIC_KEY=your_public_key
-
-# Admin Şifre (Production için ZORUNLU)
-VITE_ADMIN_PASSWORD=your_secure_password
 
 # Google Analytics (OPSİYONEL)
 VITE_GA_TRACKING_ID=G-XXXXXXXXXX
@@ -30,7 +31,7 @@ VITE_GA_TRACKING_ID=G-XXXXXXXXXX
 ⚠️ **ÖNEMLİ:** `.env` dosyası yoksa:
 
 - İletişim formu çalışmaz
-- Admin şifre varsayılan `admin123` olur (sadece development'ta)
+- Site demo modunda çalışır, yönetici şifresi `admin123` olur ve veriler yalnızca tarayıcıda durur
 
 ### 3. EmailJS Kurulumu
 
@@ -40,7 +41,11 @@ VITE_GA_TRACKING_ID=G-XXXXXXXXXX
 4. API Keys'den Public Key al
 5. `.env` dosyasına ekle
 
-### 4. Domain Güncellemeleri (Production İçin)
+### 4. Supabase Kurulumu
+
+`SETUP.md` içindeki Supabase adımlarını uygulayın: şemayı çalıştırın ve ilk yöneticiyi tanımlayın.
+
+### 5. Domain Güncellemeleri (Production İçin)
 
 - `public/sitemap.xml` → Domain'i güncelle
 - `public/robots.txt` → Domain'i güncelle
@@ -49,7 +54,7 @@ VITE_GA_TRACKING_ID=G-XXXXXXXXXX
 
 ## 🟡 ÖNERİLEN (Production İçin)
 
-- [ ] Admin şifresini güçlü bir şifre ile değiştir
+- [ ] Supabase yönetici hesabına güçlü bir şifre ver
 - [ ] Google Analytics ID ekle
 - [ ] `sitemap.xml` domain'ini güncelle
 - [ ] `robots.txt` domain'ini güncelle
@@ -71,7 +76,7 @@ VITE_GA_TRACKING_ID=G-XXXXXXXXXX
 
 1. `.env` dosyası oluştur
 2. EmailJS bilgilerini ekle
-3. Güçlü admin şifresi belirle
+3. Supabase'i bağla ve yönetici hesabını tanımla
 4. Domain'leri güncelle
 
 ---
@@ -89,4 +94,4 @@ npm run preview
 
 ---
 
-**Sonraki Adım:** `.env` dosyasını oluşturup EmailJS bilgilerini ekleyin!
+**Sonraki Adım:** `.env` dosyasını oluşturup Supabase ve EmailJS bilgilerini ekleyin!
