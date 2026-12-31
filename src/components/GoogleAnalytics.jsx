@@ -1,9 +1,17 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 
 function GoogleAnalytics() {
   const location = useLocation();
-  const trackingId = import.meta.env.VITE_GA_TRACKING_ID;
+  const [consented, setConsented] = useState(() => localStorage.getItem("kvkk-consent") === "accepted");
+  // Ziyaretçi çerezleri kabul etmeden analitik yüklenmez
+  const trackingId = consented ? import.meta.env.VITE_GA_TRACKING_ID : undefined;
+
+  useEffect(() => {
+    const accept = () => setConsented(true);
+    window.addEventListener("kvkk-consent", accept);
+    return () => window.removeEventListener("kvkk-consent", accept);
+  }, []);
 
   // Initialize GA script once
   useEffect(() => {
@@ -25,11 +33,12 @@ function GoogleAnalytics() {
 
       // Initialize gtag function
       window.dataLayer = window.dataLayer || [];
-      window.gtag = function gtag(...args) {
-        window.dataLayer.push(args);
+      // gtag.js dizi değil, arguments nesnesi bekler
+      window.gtag = function gtag() {
+        window.dataLayer.push(arguments);
       };
       window.gtag("js", new Date());
-      window.gtag("config", trackingId);
+      window.gtag("config", trackingId, { send_page_view: false });
     }
   }, [trackingId]);
 

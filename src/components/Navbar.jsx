@@ -9,7 +9,7 @@ function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
 
   const navigate = useNavigate();
-  const { user, demoRole, signOut, clearDemoSession } = useAuth();
+  const { user, demoRole, signOut } = useAuth();
 
   const isSignedIn = !!user || demoRole === "captain";
   const authPath = useMemo(() => (isSignedIn ? "/panel" : "/giris"), [isSignedIn]);
@@ -18,7 +18,6 @@ function Navbar() {
   const handleLogout = async () => {
     if (!window.confirm("Çıkış yapmak istiyor musunuz?")) return;
     try {
-      clearDemoSession?.();
       await signOut?.();
     } catch {
       // ignore

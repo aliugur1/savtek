@@ -8,14 +8,14 @@
 }
 
 /* GENEL CONTAINER */
-.container {
+:where(.hakkimizda-page) .container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 40px;
 }
 
 /* SECTION LABEL */
-.section-label {
+:where(.hakkimizda-page) .section-label {
   display: inline-block;
   color: #ff8c00;
   font-size: 12px;
@@ -28,14 +28,14 @@
 /* =========================
    ABOUT HERO - SPLIT LAYOUT
 ========================== */
-.about-hero {
+:where(.hakkimizda-page) .about-hero {
   padding: 140px 40px 100px;
-  background: linear-gradient(135deg, #fafafa 0%, #ffffff 50%, #fafafa 100%);
+  background: linear-gradient(135deg, var(--surface-soft) 0%, var(--bg-main) 50%, var(--surface-soft) 100%);
   position: relative;
   overflow: hidden;
 }
 
-.about-hero::before {
+:where(.hakkimizda-page) .about-hero::before {
   content: "";
   position: absolute;
   top: -100px;
@@ -47,52 +47,52 @@
   z-index: 0;
 }
 
-.about-hero .container {
+:where(.hakkimizda-page) .about-hero .container {
   position: relative;
   z-index: 1;
 }
 
 /* SPLIT GRID */
-.hero-split-grid {
+:where(.hakkimizda-page) .hero-split-grid {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   gap: 80px;
   align-items: center;
 }
 
-.hero-text-content h1 {
+:where(.hakkimizda-page) .hero-text-content h1 {
   font-size: 56px;
   font-weight: 800;
-  color: #111;
+  color: var(--heading);
   margin-bottom: 32px;
   letter-spacing: -1px;
   line-height: 1.1;
 }
 
-.hero-content {
+:where(.hakkimizda-page) .hero-content {
   max-width: 600px;
 }
 
-.hero-content p {
+:where(.hakkimizda-page) .hero-content p {
   font-size: 17px;
   line-height: 1.8;
-  color: #444;
+  color: var(--text-soft);
   margin-bottom: 20px;
 }
 
-.hero-content .lead {
+:where(.hakkimizda-page) .hero-content .lead {
   font-size: 19px;
   line-height: 1.7;
-  color: #222;
+  color: var(--heading);
 }
 
-.hero-content strong {
+:where(.hakkimizda-page) .hero-content strong {
   color: #ff8c00;
   font-weight: 600;
 }
 
 /* HERO GÖRSEL */
-.hero-visual {
+:where(.hakkimizda-page) .hero-visual {
   position: relative;
   height: 450px;
   border-radius: 20px;
@@ -100,7 +100,7 @@
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
 }
 
-.hero-image {
+:where(.hakkimizda-page) .hero-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -108,60 +108,60 @@
   transition: transform 0.5s ease;
 }
 
-.hero-visual:hover .hero-image {
+:where(.hakkimizda-page) .hero-visual:hover .hero-image {
   transform: scale(1.05);
 }
 
 /* =========================
    ABOUT SECTION (GENEL)
 ========================== */
-.about-section {
+:where(.hakkimizda-page) .about-section {
   padding: 100px 40px;
 }
 
-.about-section:nth-child(even) {
-  background: #fafafa;
+:where(.hakkimizda-page) .about-section:nth-child(even) {
+  background: var(--surface-soft);
 }
 
 /* SECTION GRID (Sol-Sağ Düzen) */
-.section-grid {
+:where(.hakkimizda-page) .section-grid {
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;
   gap: 80px;
   align-items: start;
 }
 
-.section-left h2 {
+:where(.hakkimizda-page) .section-left h2 {
   font-size: 42px;
   font-weight: 700;
-  color: #111;
+  color: var(--heading);
   margin-top: 8px;
   line-height: 1.2;
 }
 
-.section-right p {
+:where(.hakkimizda-page) .section-right p {
   font-size: 17px;
   line-height: 1.8;
-  color: #555;
+  color: var(--text-soft);
   margin-bottom: 20px;
 }
 
-.section-right .year-highlight {
+:where(.hakkimizda-page) .section-right .year-highlight {
   font-size: 48px;
   font-weight: 800;
   color: #ff8c00;
   margin-bottom: 24px;
 }
 
-.section-right strong {
-  color: #111;
+:where(.hakkimizda-page) .section-right strong {
+  color: var(--heading);
   font-weight: 600;
 }
 
 /* =========================
    TARİHÇE - TIMELINE + BADGE
 ========================== */
-.timeline-items {
+:where(.hakkimizda-page) .timeline-items {
   display: flex;
   flex-direction: column;
   gap: 32px;
@@ -170,7 +170,7 @@
   border-left: none;
 }
 
-.timeline-item {
+:where(.hakkimizda-page) .timeline-item {
   display: grid;
   grid-template-columns: 80px 1fr;
   gap: 24px;
@@ -178,7 +178,7 @@
   position: relative;
 }
 
-.timeline-item::before {
+:where(.hakkimizda-page) .timeline-item::before {
   content: "";
   position: absolute;
   left: 40px;
@@ -188,11 +188,11 @@
   background: linear-gradient(to bottom, #ff8c00, rgba(255, 140, 0, 0.2));
 }
 
-.timeline-item:last-child::before {
+:where(.hakkimizda-page) .timeline-item:last-child::before {
   display: none;
 }
 
-.timeline-badge {
+:where(.hakkimizda-page) .timeline-badge {
   width: 80px;
   height: 80px;
   background: linear-gradient(135deg, #ff9900, #ff5500);
@@ -204,42 +204,42 @@
   position: relative;
 }
 
-.badge-year {
+:where(.hakkimizda-page) .badge-year {
   font-size: 18px;
   font-weight: 800;
   color: #fff;
   letter-spacing: 0.5px;
 }
 
-.timeline-content {
+:where(.hakkimizda-page) .timeline-content {
   display: flex;
   gap: 12px;
   align-items: flex-start;
-  background: #fff;
+  background: var(--card-bg);
   padding: 20px 24px;
   border-radius: 12px;
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--line);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
-.timeline-icon {
+:where(.hakkimizda-page) .timeline-icon {
   font-size: 24px;
   flex-shrink: 0;
   margin-top: 2px;
 }
 
-.timeline-content p {
+:where(.hakkimizda-page) .timeline-content p {
   font-size: 16px;
   line-height: 1.6;
-  color: #444;
+  color: var(--text-soft);
   margin: 0;
 }
 
-.highlight-text {
+:where(.hakkimizda-page) .highlight-text {
   font-size: 18px !important;
-  color: #222 !important;
+  color: var(--heading) !important;
   padding: 24px;
-  background: linear-gradient(135deg, #fff9f0, #ffffff);
+  background: var(--bg-soft);
   border-left: 4px solid #ff8c00;
   border-radius: 8px;
   margin-top: 32px !important;
@@ -248,12 +248,12 @@
 /* =========================
    VİZYON & MİSYON
 ========================== */
-.vizyon-misyon {
+:where(.hakkimizda-page) .vizyon-misyon {
   background: linear-gradient(135deg, #111 0%, #1a1a1a 100%);
   color: #fff;
 }
 
-.vm-grid {
+:where(.hakkimizda-page) .vm-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 60px;
@@ -261,7 +261,7 @@
   margin: 0 auto;
 }
 
-.vm-card {
+:where(.hakkimizda-page) .vm-card {
   background: rgba(255, 255, 255, 0.05);
   padding: 48px 40px;
   border-radius: 16px;
@@ -269,38 +269,38 @@
   transition: all 0.3s ease;
 }
 
-.vm-card:hover {
+:where(.hakkimizda-page) .vm-card:hover {
   background: rgba(255, 255, 255, 0.08);
   transform: translateY(-4px);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
 }
 
-.vm-icon {
+:where(.hakkimizda-page) .vm-icon {
   font-size: 48px;
   display: block;
   margin-bottom: 20px;
 }
 
-.vm-card h3 {
+:where(.hakkimizda-page) .vm-card h3 {
   font-size: 28px;
   font-weight: 700;
   color: #fff;
   margin-bottom: 20px;
 }
 
-.vm-card p {
+:where(.hakkimizda-page) .vm-card p {
   font-size: 17px;
   line-height: 1.8;
   color: rgba(255, 255, 255, 0.85);
 }
 
-.vm-card ul {
+:where(.hakkimizda-page) .vm-card ul {
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-.vm-card ul li {
+:where(.hakkimizda-page) .vm-card ul li {
   font-size: 16px;
   line-height: 1.7;
   color: rgba(255, 255, 255, 0.8);
@@ -309,7 +309,7 @@
   position: relative;
 }
 
-.vm-card ul li::before {
+:where(.hakkimizda-page) .vm-card ul li::before {
   content: "→";
   position: absolute;
   left: 0;
@@ -320,13 +320,13 @@
 /* =========================
    DEĞERLER - PATTERN BACKGROUND
 ========================== */
-.degerler {
-  background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
+:where(.hakkimizda-page) .degerler {
+  background: linear-gradient(135deg, var(--surface-soft) 0%, var(--surface-muted) 100%);
   position: relative;
   overflow: hidden;
 }
 
-.degerler::before {
+:where(.hakkimizda-page) .degerler::before {
   content: "";
   position: absolute;
   top: 0;
@@ -351,76 +351,76 @@
   z-index: 0;
 }
 
-.degerler .container {
+:where(.hakkimizda-page) .degerler .container {
   position: relative;
   z-index: 1;
 }
 
-.section-header-center {
+:where(.hakkimizda-page) .section-header-center {
   text-align: center;
   max-width: 800px;
   margin: 0 auto 60px;
 }
 
-.section-header-center h2 {
+:where(.hakkimizda-page) .section-header-center h2 {
   font-size: 42px;
   font-weight: 700;
-  color: #111;
+  color: var(--heading);
   margin-bottom: 16px;
 }
 
-.section-header-center p {
+:where(.hakkimizda-page) .section-header-center p {
   font-size: 17px;
   line-height: 1.7;
-  color: #666;
+  color: var(--text-soft);
 }
 
-.degerler-grid {
+:where(.hakkimizda-page) .degerler-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 32px;
   margin-bottom: 48px;
 }
 
-.deger-card {
-  background: #fff;
+:where(.hakkimizda-page) .deger-card {
+  background: var(--card-bg);
   padding: 36px 28px;
   border-radius: 14px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--line);
   text-align: center;
   transition: all 0.3s ease;
 }
 
-.deger-card:hover {
+:where(.hakkimizda-page) .deger-card:hover {
   transform: translateY(-6px);
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.1);
   border-color: #ff8c00;
 }
 
-.deger-icon {
+:where(.hakkimizda-page) .deger-icon {
   font-size: 40px;
   display: block;
   margin-bottom: 16px;
 }
 
-.deger-card h4 {
+:where(.hakkimizda-page) .deger-card h4 {
   font-size: 20px;
   font-weight: 600;
-  color: #111;
+  color: var(--heading);
   margin-bottom: 12px;
 }
 
-.deger-card p {
+:where(.hakkimizda-page) .deger-card p {
   font-size: 15px;
   line-height: 1.6;
-  color: #666;
+  color: var(--text-soft);
   margin: 0;
 }
 
-.degerler-footer {
+:where(.hakkimizda-page) .degerler-footer {
   text-align: center;
   font-size: 17px;
-  color: #555;
+  color: var(--text-soft);
   font-style: italic;
   max-width: 700px;
   margin: 0 auto;
@@ -429,29 +429,29 @@
 /* =========================
    EKİP
 ========================== */
-.ekip-structure {
+:where(.hakkimizda-page) .ekip-structure {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 40px;
   margin-bottom: 60px;
 }
 
-.structure-item {
+:where(.hakkimizda-page) .structure-item {
   text-align: center;
   padding: 32px 24px;
-  background: #fff;
+  background: var(--card-bg);
   border-radius: 12px;
-  border: 2px solid #f0f0f0;
+  border: 2px solid var(--line);
   transition: all 0.3s ease;
 }
 
-.structure-item:hover {
+:where(.hakkimizda-page) .structure-item:hover {
   border-color: #ff8c00;
   transform: translateY(-4px);
   box-shadow: 0 8px 24px rgba(255, 140, 0, 0.15);
 }
 
-.structure-number {
+:where(.hakkimizda-page) .structure-number {
   display: inline-block;
   font-size: 32px;
   font-weight: 800;
@@ -459,56 +459,56 @@
   margin-bottom: 16px;
 }
 
-.structure-item h4 {
+:where(.hakkimizda-page) .structure-item h4 {
   font-size: 20px;
   font-weight: 600;
-  color: #111;
+  color: var(--heading);
   margin-bottom: 12px;
 }
 
-.structure-item p {
+:where(.hakkimizda-page) .structure-item p {
   font-size: 15px;
   line-height: 1.6;
-  color: #666;
+  color: var(--text-soft);
   margin: 0;
 }
 
 /* EKİP FOTOĞRAF PLACEHOLDER */
-.ekip-photo-placeholder {
+:where(.hakkimizda-page) .ekip-photo-placeholder {
   width: 100%;
   height: 400px;
-  background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+  background: var(--surface-muted);
   border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 40px;
-  border: 2px dashed rgba(0, 0, 0, 0.1);
+  border: 2px dashed var(--line);
 }
 
-.photo-overlay {
+:where(.hakkimizda-page) .photo-overlay {
   text-align: center;
 }
 
-.photo-overlay p {
+:where(.hakkimizda-page) .photo-overlay p {
   font-size: 48px;
   margin-bottom: 8px;
 }
 
-.photo-overlay span {
+:where(.hakkimizda-page) .photo-overlay span {
   font-size: 16px;
-  color: #888;
+  color: var(--text-soft);
 }
 
-.ekip-footer {
+:where(.hakkimizda-page) .ekip-footer {
   text-align: center;
   font-size: 18px;
-  color: #444;
+  color: var(--text-soft);
   max-width: 700px;
   margin: 0 auto;
 }
 
-.ekip-footer strong {
+:where(.hakkimizda-page) .ekip-footer strong {
   color: #ff8c00;
 }
 /* =========================
@@ -516,220 +516,220 @@
 ========================== */
 
 @media (max-width: 900px) {
-  .container {
+  :where(.hakkimizda-page) .container {
     padding: 0 20px;
   }
 
   /* ABOUT HERO - SPLIT */
-  .about-hero {
+  :where(.hakkimizda-page) .about-hero {
     padding: 100px 20px 60px;
   }
 
-  .about-hero::before {
+  :where(.hakkimizda-page) .about-hero::before {
     width: 250px;
     height: 250px;
     top: -50px;
     right: -50px;
   }
 
-  .hero-split-grid {
+  :where(.hakkimizda-page) .hero-split-grid {
     grid-template-columns: 1fr;
     gap: 40px;
   }
 
-  .hero-text-content h1 {
+  :where(.hakkimizda-page) .hero-text-content h1 {
     font-size: 36px;
   }
 
-  .hero-content p {
+  :where(.hakkimizda-page) .hero-content p {
     font-size: 16px;
   }
 
-  .hero-content .lead {
+  :where(.hakkimizda-page) .hero-content .lead {
     font-size: 17px;
   }
 
-  .hero-visual {
+  :where(.hakkimizda-page) .hero-visual {
     height: 300px;
   }
 
-  .hero-image {
+  :where(.hakkimizda-page) .hero-image {
     object-fit: cover;
   }
 
   /* ABOUT SECTION */
-  .about-section {
+  :where(.hakkimizda-page) .about-section {
     padding: 60px 20px;
   }
 
   /* SECTION GRID */
-  .section-grid {
+  :where(.hakkimizda-page) .section-grid {
     grid-template-columns: 1fr;
     gap: 40px;
   }
 
-  .section-left h2 {
+  :where(.hakkimizda-page) .section-left h2 {
     font-size: 32px;
   }
 
-  .section-right p {
+  :where(.hakkimizda-page) .section-right p {
     font-size: 16px;
   }
 
-  .section-right .year-highlight {
+  :where(.hakkimizda-page) .section-right .year-highlight {
     font-size: 36px;
   }
 
   /* TARİHÇE - TIMELINE */
-  .timeline-items {
+  :where(.hakkimizda-page) .timeline-items {
     gap: 24px;
   }
 
-  .timeline-item {
+  :where(.hakkimizda-page) .timeline-item {
     grid-template-columns: 60px 1fr;
     gap: 16px;
   }
 
-  .timeline-item::before {
+  :where(.hakkimizda-page) .timeline-item::before {
     left: 30px;
     top: 40px;
   }
 
-  .timeline-badge {
+  :where(.hakkimizda-page) .timeline-badge {
     width: 60px;
     height: 60px;
     border-radius: 10px;
   }
 
-  .badge-year {
+  :where(.hakkimizda-page) .badge-year {
     font-size: 15px;
   }
 
-  .timeline-content {
+  :where(.hakkimizda-page) .timeline-content {
     padding: 16px 18px;
   }
 
-  .timeline-icon {
+  :where(.hakkimizda-page) .timeline-icon {
     font-size: 20px;
   }
 
-  .timeline-content p {
+  :where(.hakkimizda-page) .timeline-content p {
     font-size: 15px;
   }
 
-  .highlight-text {
+  :where(.hakkimizda-page) .highlight-text {
     font-size: 16px !important;
     padding: 20px;
   }
 
   /* VİZYON & MİSYON */
-  .vm-grid {
+  :where(.hakkimizda-page) .vm-grid {
     grid-template-columns: 1fr;
     gap: 32px;
   }
 
-  .vm-card {
+  :where(.hakkimizda-page) .vm-card {
     padding: 36px 28px;
   }
 
-  .vm-icon {
+  :where(.hakkimizda-page) .vm-icon {
     font-size: 40px;
   }
 
-  .vm-card h3 {
+  :where(.hakkimizda-page) .vm-card h3 {
     font-size: 24px;
   }
 
-  .vm-card p {
+  :where(.hakkimizda-page) .vm-card p {
     font-size: 16px;
   }
 
-  .vm-card ul li {
+  :where(.hakkimizda-page) .vm-card ul li {
     font-size: 15px;
   }
 
   /* SECTION HEADER CENTER */
-  .section-header-center h2 {
+  :where(.hakkimizda-page) .section-header-center h2 {
     font-size: 32px;
   }
 
-  .section-header-center p {
+  :where(.hakkimizda-page) .section-header-center p {
     font-size: 16px;
   }
 
   /* DEĞERLER */
-  .degerler-grid {
+  :where(.hakkimizda-page) .degerler-grid {
     grid-template-columns: 1fr;
     gap: 20px;
   }
 
-  .deger-card {
+  :where(.hakkimizda-page) .deger-card {
     padding: 28px 24px;
   }
 
-  .deger-icon {
+  :where(.hakkimizda-page) .deger-icon {
     font-size: 36px;
   }
 
-  .deger-card h4 {
+  :where(.hakkimizda-page) .deger-card h4 {
     font-size: 18px;
   }
 
-  .deger-card p {
+  :where(.hakkimizda-page) .deger-card p {
     font-size: 14px;
   }
 
-  .degerler-footer {
+  :where(.hakkimizda-page) .degerler-footer {
     font-size: 16px;
   }
 
   /* EKİP */
-  .ekip-structure {
+  :where(.hakkimizda-page) .ekip-structure {
     grid-template-columns: 1fr;
     gap: 24px;
   }
 
-  .structure-item {
+  :where(.hakkimizda-page) .structure-item {
     padding: 28px 20px;
   }
 
-  .structure-number {
+  :where(.hakkimizda-page) .structure-number {
     font-size: 28px;
   }
 
-  .structure-item h4 {
+  :where(.hakkimizda-page) .structure-item h4 {
     font-size: 18px;
   }
 
-  .structure-item p {
+  :where(.hakkimizda-page) .structure-item p {
     font-size: 14px;
   }
 
-  .ekip-photo-placeholder {
+  :where(.hakkimizda-page) .ekip-photo-placeholder {
     height: 300px;
   }
 
-  .photo-overlay p {
+  :where(.hakkimizda-page) .photo-overlay p {
     font-size: 36px;
   }
 
-  .photo-overlay span {
+  :where(.hakkimizda-page) .photo-overlay span {
     font-size: 14px;
   }
 
-  .ekip-footer {
+  :where(.hakkimizda-page) .ekip-footer {
     font-size: 16px;
   }
 }
 
 /* TABLET (768px - 900px) */
 @media (min-width: 768px) and (max-width: 900px) {
-  .degerler-grid {
+  :where(.hakkimizda-page) .degerler-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 24px;
   }
 
-  .ekip-structure {
+  :where(.hakkimizda-page) .ekip-structure {
     grid-template-columns: 1fr;
   }
 }

@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { getApplications, updateApplicationStatus, deleteApplication } from "../lib/dataService";
+import { createLog } from "../utils/adminLogger";
 import "../styles/admin.css";
 
 const STATUS_OPTIONS = ["beklemede", "incelendi", "kabul edildi", "reddedildi"];
@@ -16,12 +17,14 @@ function AdminBasvurular() {
   const handleStatus = async (id, status) => {
     const notes = applications.find(a => a.id === id)?.notes ?? "";
     await updateApplicationStatus(id, status, notes);
+    createLog("update", "basvuru", id, { status });
     refresh();
   };
 
   const handleDelete = async (id) => {
     if (window.confirm("Bu başvuruyu kalıcı olarak silmek istediğinizden emin misiniz?")) {
       await deleteApplication(id);
+      createLog("delete", "basvuru", id);
       refresh();
     }
   };

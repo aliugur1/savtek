@@ -12,7 +12,7 @@ const REHBER_SECTIONS = [
       { label: "URL", deger: "savtek.com/admin/login" },
       { label: "E-posta", deger: "Supabase'de kayıtlı admin e-postası (örn: yonetim@savtek.com)" },
       { label: "Şifre", deger: "Supabase Auth'ta belirlenen şifre" },
-      { label: "Demo/Yerel mod", deger: "Supabase bağlantısı yoksa: herhangi bir e-posta + .env'deki VITE_ADMIN_PASSWORD değeri" },
+      { label: "Demo/Yerel mod", deger: "Supabase bağlantısı yoksa: herhangi bir e-posta + admin123 (ya da .env'deki VITE_ADMIN_PASSWORD)" },
     ],
   },
   {
@@ -46,7 +46,7 @@ const REHBER_SECTIONS = [
     baslik: "💡 Önemli İpuçları",
     renk: "#8b5cf6",
     adimlar: [
-      { label: "Silme = geri alınabilir", deger: "Takım, etkinlik vb. silerken kalıcı silinmez — 'soft delete' yapılır. Supabase'den geri alınabilir." },
+      { label: "Silinen kaydı geri alma", deger: "Takım ve etkinliklerde silinen kayıt 'Silinenleri Göster' listesinden geri alınır. Diğer içeriklerde silme kalıcıdır." },
       { label: "Görsel eklemek", deger: "Fotoğraf URL'si kullan (Google Drive, Imgur, Cloudinary vb.). Sunucuya yükleme yok." },
       { label: "Sıralama", deger: "Her içerikte 'Sıra' alanı var. Küçük sayı → öne gelir (0 en üst, 999 en alt)." },
       { label: "Anasayfa düzeni", deger: "Takımlarda 'Anasayfada Göster' seçeneği, duyurularda 'Aktif' seçeneği anasayfayı etkiler." },

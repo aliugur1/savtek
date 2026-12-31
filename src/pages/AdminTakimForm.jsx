@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useParams, Link } from "react-router-dom";
 import { getTeamById, saveTeam } from "../lib/dataService";
+import { slugify } from "../utils/text";
+import { createLog } from "../utils/adminLogger";
 import "../styles/admin.css";
 
 function AdminTakimForm() {
@@ -45,19 +47,6 @@ function AdminTakimForm() {
     });
   }, [id, isEdit]);
 
-  // Generate slug from name
-  const generateSlug = (name) => {
-    return name
-      .toLowerCase()
-      .replace(/ğ/g, "g")
-      .replace(/ü/g, "u")
-      .replace(/ş/g, "s")
-      .replace(/ı/g, "i")
-      .replace(/ö/g, "o")
-      .replace(/ç/g, "c")
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "");
-  };
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -70,7 +59,7 @@ function AdminTakimForm() {
     if (name === "name" && !isEdit) {
       setFormData((prev) => ({
         ...prev,
-        slug: generateSlug(value),
+        slug: slugify(value),
       }));
     }
   };
@@ -172,7 +161,8 @@ function AdminTakimForm() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    await saveTeam(formData);
+    const saved = await saveTeam(formData);
+    createLog(isEdit ? "update" : "create", "takim", saved?.id ?? id, { name: formData.name });
     navigate("/admin/takimlar");
   };
 

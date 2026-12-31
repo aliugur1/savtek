@@ -8,6 +8,7 @@ import {
 } from "../utils/softDelete";
 import { createLog } from "../utils/adminLogger";
 import { bulkDelete, bulkToggleFeature } from "../utils/bulkOperations";
+import { byOrder, matches } from "../utils/text";
 import "../styles/admin.css";
 
 function AdminTakimlar() {
@@ -24,7 +25,7 @@ function AdminTakimlar() {
       getActiveItems("takimlar"),
       getDeletedItems("takimlar"),
     ]);
-    setTakimlar(active.sort((a, b) => (a.order || 999) - (b.order || 999)));
+    setTakimlar(active.sort(byOrder));
     setDeletedTeams(deleted);
   };
 
@@ -38,7 +39,7 @@ function AdminTakimlar() {
     }
   };
 
-  const _handleRestore = async (id) => {
+  const handleRestore = async (id) => {
     await restoreItem("takimlar", id);
     createLog("restore", "takim", id);
     refreshLists();
@@ -74,9 +75,9 @@ function AdminTakimlar() {
   // Filter
   const filteredTakimlar = takimlar.filter((t) => {
     const matchesSearch =
-      t.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      t.area.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesFilter = filterStatus === "Tümü" || t.badge === filterStatus;
+      matches(searchTerm, t.name, t.area);
+    const isActive = t.badge === "Aktif Takım";
+    const matchesFilter = filterStatus === "Tümü" || isActive === (filterStatus === "Aktif Takım");
     return matchesSearch && matchesFilter;
   });
 
@@ -195,7 +196,49 @@ function AdminTakimlar() {
       </div>
 
       {/* TABLE */}
-      {filteredTakimlar.length > 0 ? (
+      {showDeleted ? (
+        // Silinen takımlar
+        deletedTeams.length > 0 ? (
+          <div className="admin-table-container">
+            <table className="admin-table">
+              <thead>
+                <tr>
+                  <th>TAKIM ADI</th>
+                  <th style={{ width: "150px" }}>SİLİNME TARİHİ</th>
+                  <th style={{ width: "150px" }}>İŞLEMLER</th>
+                </tr>
+              </thead>
+              <tbody>
+                {deletedTeams.map((takim) => (
+                  <tr key={takim.id} style={{ opacity: 0.7 }}>
+                    <td>
+                      <strong>{takim.name}</strong>
+                    </td>
+                    <td>
+                      {takim.deletedAt
+                        ? new Date(takim.deletedAt).toLocaleDateString("tr-TR")
+                        : "-"}
+                    </td>
+                    <td>
+                      <button
+                        onClick={() => handleRestore(takim.id)}
+                        className="btn-edit"
+                        title="Geri Getir"
+                      >
+                        ♻️ Geri Getir
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <div className="empty-state">
+            <p>Silinen takım bulunmuyor.</p>
+          </div>
+        )
+      ) : filteredTakimlar.length > 0 ? (
         <div className="admin-table-container">
           <table className="admin-table">
             <thead>
@@ -242,7 +285,7 @@ function AdminTakimlar() {
                     </td>
                   )}
                   <td>
-                    <span className="order-badge">{takim.order || "-"}</span>
+                    <span className="order-badge">{takim.order ?? "-"}</span>
                   </td>
                   <td>
                     <div className="table-image">

@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { getGallery, softDeleteGalleryItem } from "../lib/dataService";
+import { matches } from "../utils/text";
+import { createLog } from "../utils/adminLogger";
 import "../styles/admin.css";
 
 function AdminGaleri() {
@@ -14,6 +16,7 @@ function AdminGaleri() {
   const handleDelete = async (id) => {
     if (window.confirm("Bu fotoğrafı silmek istediğinizden emin misiniz?")) {
       await softDeleteGalleryItem(id);
+      createLog("delete", "galeri", id);
       refresh();
     }
   };
@@ -21,8 +24,7 @@ function AdminGaleri() {
   const categories = [...new Set(photos.map(p => p.category).filter(Boolean))];
 
   const filtered = photos.filter(p => {
-    const matchSearch = p.title?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      p.desc?.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchSearch = matches(searchTerm, p.title, p.desc);
     const matchCat = !filterCategory || p.category === filterCategory;
     return matchSearch && matchCat;
   });

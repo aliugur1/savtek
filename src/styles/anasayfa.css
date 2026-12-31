@@ -1,12 +1,9 @@
 /* =========================
    SMOOTH SCROLL
 ========================== */
-html {
-  scroll-behavior: smooth;
-}
 
 /* İletişim section - navbar offset */
-#iletisim {
+:where(.home) #iletisim {
   scroll-margin-top: 80px;
 }
 
@@ -16,11 +13,11 @@ html {
   flex-direction: column;
 }
 
-.hero-anka {
+:where(.home) .hero-anka {
   min-height: 85vh;
   width: 100%;
   padding-top: 0;
-  background-image: url("/hero-anka.png");
+  background-image: url("/hero-anka.webp");
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
@@ -31,7 +28,7 @@ html {
   overflow: hidden;
 }
 
-.hero-anka::after {
+:where(.home) .hero-anka::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -44,7 +41,7 @@ html {
 }
 
 /* Üstteki yazı bloğu */
-.hero-anka-overlay {
+:where(.home) .hero-anka-overlay {
   text-align: center;
   padding: 40px 20px;
   backdrop-filter: blur(2px);
@@ -52,7 +49,7 @@ html {
   z-index: 1;
 }
 
-.hero-uni {
+:where(.home) .hero-uni {
   display: inline-block;
   font-size: 13px;
   letter-spacing: 2px;
@@ -62,7 +59,7 @@ html {
   margin-bottom: 8px;
 }
 
-.hero-title {
+:where(.home) .hero-title {
   font-size: 52px;
   font-weight: 800;
   letter-spacing: 6px;
@@ -70,7 +67,7 @@ html {
   text-shadow: 0 0 14px rgba(0, 0, 0, 0.6);
 }
 
-.hero-sub {
+:where(.home) .hero-sub {
   display: block;
   margin-top: 6px;
   font-size: 16px;
@@ -78,7 +75,7 @@ html {
   color: #f0f0f0;
 }
 
-.hero-text {
+:where(.home) .hero-text {
   width: 100%;
   padding: 0;
   padding-top: 0;
@@ -92,7 +89,7 @@ html {
   );
 }
 
-.hero-badge {
+:where(.home) .hero-badge {
   font-size: 13px;
   letter-spacing: 0.4px;
   text-transform: uppercase;
@@ -103,17 +100,17 @@ html {
   width: fit-content;
 }
 
-.hero-text h2 {
+:where(.home) .hero-text h2 {
   font-size: 36px;
   line-height: 1.3;
   color: var(--text-main);
 }
 
-.hero-text h2 span {
+:where(.home) .hero-text h2 span {
   color: #d45500;
 }
 
-.hero-text p {
+:where(.home) .hero-text p {
   max-width: 680px;
   font-size: 15.5px;
   line-height: 1.7;
@@ -121,13 +118,13 @@ html {
   opacity: 0.75;
 }
 
-.hero-actions {
+:where(.home) .hero-actions {
   display: flex;
   gap: 16px;
   margin-top: 10px;
 }
 /* Takımlarımızı Keşfet - TURUNCU (default) */
-.hero-actions .btn-primary {
+:where(.home) .hero-actions .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -147,7 +144,7 @@ html {
 }
 
 /* Etkinliklerimizi İncele - BEYAZ (default) */
-.hero-actions .btn-secondary {
+:where(.home) .hero-actions .btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -166,7 +163,7 @@ html {
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.hero-actions .btn-primary:hover {
+:where(.home) .hero-actions .btn-primary:hover {
   /* Turuncu daha parlak */
   filter: brightness(1.1);
   transform: translateY(-3px);
@@ -174,7 +171,7 @@ html {
 }
 
 /* DURUM 2: Secondary (Etkinlikler) Hover - BU ÖNEMLİ! */
-.hero-actions .btn-secondary:hover {
+:where(.home) .hero-actions .btn-secondary:hover {
   /* TURUNCU'ya dönüşür */
   background: linear-gradient(135deg, #ff9900, #ff5500);
   color: #fff;
@@ -185,7 +182,7 @@ html {
 
 /* DURUM 3: Secondary hover'dayken Primary'i beyazlat */
 /* Modern browsers için :has() */
-.hero-actions:has(.btn-secondary:hover) .btn-primary {
+:where(.home) .hero-actions:has(.btn-secondary:hover) .btn-primary {
   /* BEYAZ'a dönüşür */
   background: #fff;
   color: #333;
@@ -196,7 +193,7 @@ html {
 }
 
 
-.hero-stats {
+:where(.home) .hero-stats {
   display: flex;
   flex-wrap: wrap;
   gap: 20px;
@@ -205,12 +202,12 @@ html {
   color: #555;
 }
 
-.hero-stats span::before {
+:where(.home) .hero-stats span::before {
   content: "• ";
   color: #d45500;
 }
 
-.hero-split {
+:where(.home) .hero-split {
   width: 100%;
   max-width: 1400px;
   margin: 0 auto;
@@ -223,24 +220,24 @@ html {
   align-items: center;
 }
 
-.hero-text-left {
+:where(.home) .hero-text-left {
   display: flex;
   flex-direction: column;
   gap: 18px;
 }
 
-.hero-text-left h2 {
+:where(.home) .hero-text-left h2 {
   font-size: 46px;
   line-height: 1.12;
   font-weight: 700;
   color: var(--text-main);
 }
 
-.hero-text-left h2 span {
+:where(.home) .hero-text-left h2 span {
   color: #d45500;
 }
 
-.hero-text-left p {
+:where(.home) .hero-text-left p {
   max-width: 580px;
   font-size: 17px;
   line-height: 1.7;
@@ -248,7 +245,7 @@ html {
   opacity: 0.72;
 }
 
-.hero-text-right {
+:where(.home) .hero-text-right {
   width: 100%;
   height: 100%;
   flex: 1;
@@ -257,10 +254,10 @@ html {
   align-items: center;
 }
 
-.hero-mini-image {
+:where(.home) .hero-mini-image {
   width: 100%;
   height: 420px;
-  background-image: url("/hero-anka.png");
+  background-image: url("/hero-anka.webp");
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
@@ -270,11 +267,11 @@ html {
   opacity: 1;
 }
 
-.hero-mini-image:hover {
+:where(.home) .hero-mini-image:hover {
   transform: scale(1.03);
 }
 
-.hero-mini-image::after {
+:where(.home) .hero-mini-image::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -283,7 +280,7 @@ html {
   z-index: -1;
 }
 
-.hero-text.hero-split {
+:where(.home) .hero-text.hero-split {
   width: 100%;
   max-width: 1400px;
   margin: 0 auto;
@@ -294,11 +291,11 @@ html {
   gap: 40px;
 }
 
-.hero-actions {
+:where(.home) .hero-actions {
   margin-top: 32px;
 }
 
-.hero-socials {
+:where(.home) .hero-socials {
   position: absolute;
   bottom: 18px;
   left: 50%;
@@ -309,7 +306,7 @@ html {
 }
 
 /* Daire */
-.hero-socials a {
+:where(.home) .hero-socials a {
   width: 42px;
   height: 42px;
   border-radius: 50%;
@@ -323,25 +320,25 @@ html {
 }
 
 /* SVG */
-.hero-socials svg {
+:where(.home) .hero-socials svg {
   width: 18px;
   height: 18px;
   fill: #ffffff;
 }
 
 /* Hover */
-.hero-socials a:hover {
+:where(.home) .hero-socials a:hover {
   transform: translateY(-4px) scale(1.08);
   box-shadow: 0 0 16px rgba(255, 140, 0, 1), 0 0 40px rgba(255, 140, 0, 0.8);
 }
 
 /* HAKKIMIZDA BÖLÜMÜ */
-.home-about {
+:where(.home) .home-about {
   padding: 100px 20px;
   background: var(--bg-main);
 }
 
-.home-about-inner {
+:where(.home) .home-about-inner {
   max-width: 1200px;
   margin: auto;
   display: grid;
@@ -351,20 +348,20 @@ html {
 }
 
 /* SOL – METİN */
-.section-label {
+:where(.home) .section-label {
   color: #ff8c00;
   font-size: 13px;
   letter-spacing: 2px;
   font-weight: 600;
 }
 
-.about-text h2 {
+:where(.home) .about-text h2 {
   font-size: 36px;
   margin: 18px 0 20px;
   color: var(--text-main);
 }
 
-.about-text p {
+:where(.home) .about-text p {
   font-size: 16px;
   line-height: 1.8;
   color: var(--text-main);
@@ -373,7 +370,7 @@ html {
 }
 
 /* OUTLINE BUTON */
-.btn-outline {
+:where(.home) .btn-outline {
   display: inline-block;
   margin-top: 24px;
   padding: 12px 28px;
@@ -387,7 +384,7 @@ html {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
-.btn-outline:hover {
+:where(.home) .btn-outline:hover {
   background: #ff6600;
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(255, 140, 0, 0.4);
@@ -395,14 +392,14 @@ html {
 }
 
 /* 3 KISA VURGU BLOĞU */
-.about-highlights {
+:where(.home) .about-highlights {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
   margin: 28px 0 10px;
 }
 
-.highlight-item {
+:where(.home) .highlight-item {
   background: var(--bg-soft);
   border-radius: 14px;
   padding: 18px 16px;
@@ -410,7 +407,7 @@ html {
   border: 1px solid var(--border-color);
 }
 
-.highlight-icon {
+:where(.home) .highlight-icon {
   display: flex;
   align-items: center;
   margin-bottom: 10px;
@@ -421,14 +418,14 @@ html {
   padding: 7px;
 }
 
-.highlight-item h4 {
+:where(.home) .highlight-item h4 {
   font-size: 14px;
   font-weight: 600;
   margin-bottom: 6px;
   color: var(--text-main);
 }
 
-.highlight-item p {
+:where(.home) .highlight-item p {
   font-size: 13px;
   line-height: 1.6;
   color: var(--text-main);
@@ -436,7 +433,7 @@ html {
 }
 
 /* TEK GÜÇLÜ CÜMLE */
-.about-one-liner {
+:where(.home) .about-one-liner {
   margin-top: 16px;
   font-size: 15px;
   color: var(--text-main);
@@ -445,14 +442,14 @@ html {
 }
 
 /* SAĞ – İSTATİSTİK KARTLARI */
-.about-stats {
+:where(.home) .about-stats {
   display: flex;
   flex-direction: row;
   gap: 24px;
   justify-content: flex-end;
 }
 
-.stat-item {
+:where(.home) .stat-item {
   background: var(--bg-soft);
   padding: 30px 26px;
   border-radius: 18px;
@@ -461,36 +458,36 @@ html {
   border: 1px solid var(--border-color);
 }
 
-.stat-item h3 {
+:where(.home) .stat-item h3 {
   font-size: 30px;
   color: #ff8c00;
   margin-bottom: 6px;
 }
 
-.stat-item span {
+:where(.home) .stat-item span {
   font-size: 14px;
   color: var(--text-main);
   opacity: 0.65;
 }
 
 /* EKİP BÖLÜMÜ */
-.team-section {
+:where(.home) .team-section {
   padding: 80px 20px;
   background: var(--bg-soft);
 }
 
-.team-header {
+:where(.home) .team-header {
   text-align: center;
   margin-bottom: 40px;
 }
 
-.section-eyebrow {
+:where(.home) .section-eyebrow {
   color: #ff9800;
   font-size: 13px;
   letter-spacing: 1px;
 }
 
-.team-grid {
+:where(.home) .team-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 24px;
@@ -498,7 +495,7 @@ html {
   margin: 0 auto;
 }
 
-.team-card {
+:where(.home) .team-card {
   width: 280px;
   background: var(--card-bg);
   border-radius: 14px;
@@ -507,21 +504,21 @@ html {
   border: 1px solid var(--border-color);
 }
 
-.team-image {
+:where(.home) .team-image {
   position: relative;
   height: 340px;
   overflow: hidden;
 }
 
 /* RESİM – TIKLANMAZ */
-.team-image img {
+:where(.home) .team-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
 /* HOVER ALANI */
-.team-socials {
+:where(.home) .team-socials {
   position: absolute;
   bottom: 16px;
   left: 50%;
@@ -533,16 +530,16 @@ html {
 }
 
 /* HOVER */
-.team-card:hover .team-socials {
+:where(.home) .team-card:hover .team-socials {
   opacity: 1;
 }
 
-.team-image:hover .team-socials {
+:where(.home) .team-image:hover .team-socials {
   opacity: 1;
 }
 
 /* İKONLAR – TIKLANABİLİR */
-.team-socials a {
+:where(.home) .team-socials a {
   width: 38px;
   height: 38px;
   background: #ff8c00;
@@ -556,36 +553,36 @@ html {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.team-socials a:hover {
+:where(.home) .team-socials a:hover {
   transform: scale(1.1);
   box-shadow: 0 4px 12px rgba(255, 140, 0, 0.5);
 }
 
-.team-socials svg {
+:where(.home) .team-socials svg {
   width: 20px;
   height: 20px;
   fill: currentColor;
 }
 
 /* İSİM ALANI */
-.team-info {
+:where(.home) .team-info {
   padding: 16px;
   text-align: center;
 }
 
-.team-info h4 {
+:where(.home) .team-info h4 {
   margin: 0;
   font-size: 16px;
 }
 
-.team-info span {
+:where(.home) .team-info span {
   font-size: 13px;
   color: var(--text-main);
   opacity: 0.6;
 }
 
 /* BUTON */
-.team-cta {
+:where(.home) .team-cta {
   text-align: center;
   margin-top: 32px;
 }
@@ -593,19 +590,19 @@ html {
 /* =========================
    TAKIMLAR & ETKİNLİKLER
 ========================== */
-.home-teams {
+:where(.home) .home-teams {
   padding: 100px 40px;
   background: var(--bg-main);
 }
 
-.teams-grid {
+:where(.home) .teams-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 32px;
   margin-bottom: 48px;
 }
 
-.team-card-home {
+:where(.home) .team-card-home {
   background: var(--bg-soft);
   padding: 32px 28px;
   border-radius: 16px;
@@ -616,13 +613,13 @@ html {
   display: block;
 }
 
-.team-card-home:hover {
+:where(.home) .team-card-home:hover {
   transform: translateY(-6px);
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.12);
   border-color: #ff8c00;
 }
 
-.team-category {
+:where(.home) .team-category {
   display: inline-block;
   font-size: 11px;
   font-weight: 700;
@@ -632,14 +629,14 @@ html {
   margin-bottom: 12px;
 }
 
-.team-card-home h4 {
+:where(.home) .team-card-home h4 {
   font-size: 20px;
   font-weight: 700;
   color: var(--text-main);
   margin-bottom: 10px;
 }
 
-.team-card-home p {
+:where(.home) .team-card-home p {
   font-size: 15px;
   line-height: 1.6;
   color: var(--text-main);
@@ -647,7 +644,7 @@ html {
   margin-bottom: 16px;
 }
 
-.team-link {
+:where(.home) .team-link {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -658,16 +655,16 @@ html {
   transition: all 0.3s ease;
 }
 
-.team-link:hover {
+:where(.home) .team-link:hover {
   gap: 12px;
   color: #ff6600;
 }
 
-.section-cta {
+:where(.home) .section-cta {
   text-align: center;
 }
 /* Takım Fotoğrafı */
-.team-image-home {
+:where(.home) .team-image-home {
   width: 100%;
   height: 200px;
   border-radius: 12px;
@@ -676,27 +673,27 @@ html {
   background: #f5f5f5;
 }
 
-.team-image-home img {
+:where(.home) .team-image-home img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 0.3s ease;
 }
 
-.team-card-home:hover .team-image-home img {
+:where(.home) .team-card-home:hover .team-image-home img {
   transform: scale(1.05);
 }
-.container {
+:where(.home) .container {
   max-width: 1200px;
   margin: 0 auto;
 }
 
-.section-header {
+:where(.home) .section-header {
   text-align: center;
   margin-bottom: 60px;
 }
 
-.section-header .section-label {
+:where(.home) .section-header .section-label {
   display: inline-block;
   color: #ff8c00;
   font-size: 13px;
@@ -705,13 +702,13 @@ html {
   margin-bottom: 12px;
 }
 
-.section-header h2 {
+:where(.home) .section-header h2 {
   font-size: 38px;
   margin-bottom: 16px;
   color: var(--text-main);
 }
 
-.section-header p {
+:where(.home) .section-header p {
   font-size: 16px;
   color: var(--text-main);
   opacity: 0.65;
@@ -723,19 +720,19 @@ html {
 /* =========================
    BLOG – SON 3 YAZI
 ========================== */
-.home-etkinlikler {
+:where(.home) .home-etkinlikler {
   padding: 100px 40px;
   background: var(--bg-soft);
 }
 
-.etkinlik-grid {
+:where(.home) .etkinlik-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 32px;
   margin-bottom: 48px;
 }
 
-.etkinlik-card-home {
+:where(.home) .etkinlik-card-home {
   background: var(--card-bg);
   border-radius: 16px;
   padding: 28px 24px;
@@ -744,12 +741,12 @@ html {
   transition: all 0.3s ease;
 }
 
-.etkinlik-card-home:hover {
+:where(.home) .etkinlik-card-home:hover {
   transform: translateY(-6px);
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.12);
 }
 
-.etkinlik-category {
+:where(.home) .etkinlik-category {
   display: inline-block;
   padding: 5px 12px;
   background: rgba(255, 140, 0, 0.1);
@@ -762,7 +759,7 @@ html {
   margin-bottom: 12px;
 }
 
-.etkinlik-card-home h3 {
+:where(.home) .etkinlik-card-home h3 {
   font-size: 18px;
   font-weight: 700;
   color: var(--text-main);
@@ -770,7 +767,7 @@ html {
   line-height: 1.3;
 }
 
-.etkinlik-card-home p {
+:where(.home) .etkinlik-card-home p {
   font-size: 14.5px;
   line-height: 1.6;
   color: var(--text-main);
@@ -778,7 +775,7 @@ html {
   margin-bottom: 12px;
 }
 
-.etkinlik-date {
+:where(.home) .etkinlik-date {
   display: block;
   font-size: 13px;
   font-weight: 600;
@@ -786,7 +783,7 @@ html {
   margin-bottom: 12px;
 }
 
-.etkinlik-link {
+:where(.home) .etkinlik-link {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -797,7 +794,7 @@ html {
   transition: all 0.3s ease;
 }
 
-.etkinlik-link:hover {
+:where(.home) .etkinlik-link:hover {
   gap: 12px;
   color: #ff6600;
 }
@@ -805,12 +802,12 @@ html {
 /* =========================
    İLETİŞİM
 ========================== */
-.home-contact {
+:where(.home) .home-contact {
   padding: 100px 20px;
   background: var(--bg-soft);
 }
 
-.contact-grid {
+:where(.home) .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1fr; /* EŞİT KOLONLAR */
   gap: 60px;
@@ -819,47 +816,47 @@ html {
 }
 
 /* İLETİŞİM BİLGİLERİ */
-.contact-info {
+:where(.home) .contact-info {
   display: flex;
   flex-direction: column;
   gap: 32px;
 }
 
-.contact-item h4 {
+:where(.home) .contact-item h4 {
   font-size: 17px;
   color: var(--text-main);
   margin-bottom: 8px;
   font-weight: 600;
 }
 
-.contact-item p {
+:where(.home) .contact-item p {
   font-size: 15px;
   line-height: 1.8;
   color: var(--text-main);
   opacity: 0.7;
 }
 
-.contact-item a {
+:where(.home) .contact-item a {
   color: #ff8c00;
   text-decoration: none;
   font-weight: 500;
   transition: color 0.2s ease;
 }
 
-.contact-item a:hover {
+:where(.home) .contact-item a:hover {
   color: #d45500;
   text-decoration: underline;
 }
 
 /* SOSYAL MEDYA - SADECE İKONLAR */
-.contact-socials {
+:where(.home) .contact-socials {
   display: flex !important;
   gap: 14px;
   opacity: 1 !important;
   visibility: visible !important;
 }
 
-.social-icon-link {
+:where(.home) .social-icon-link {
   width: 44px !important;
   height: 44px !important;
   border-radius: 50%;
@@ -875,14 +872,14 @@ html {
   visibility: visible !important;
 }
 
-.social-icon-link:hover {
+:where(.home) .social-icon-link:hover {
   background: #ff6600 !important;
   color: #ffffff !important;
   transform: translateY(-3px) scale(1.05);
   box-shadow: 0 8px 20px rgba(255, 140, 0, 0.4);
 }
 
-.social-icon-link svg {
+:where(.home) .social-icon-link svg {
   width: 20px !important;
   height: 20px !important;
   flex-shrink: 0;
@@ -891,19 +888,19 @@ html {
   display: block !important;
 }
 
-.social-icon-link svg path {
+:where(.home) .social-icon-link svg path {
   fill: #ffffff !important;
   opacity: 1 !important;
 }
 
-.location-text {
+:where(.home) .location-text {
   font-size: 14px;
   color: #888;
   margin-bottom: 8px;
 }
 
 /* GOOGLE MAPS */
-.map-container {
+:where(.home) .map-container {
   margin-top: 10px;
   border-radius: 12px;
   overflow: hidden;
@@ -911,7 +908,7 @@ html {
 }
 
 /* FORM */
-.contact-form {
+:where(.home) .contact-form {
   background: var(--card-bg);
   padding: 36px;
   border-radius: 16px;
@@ -919,7 +916,7 @@ html {
   border: 1px solid var(--border-color);
 }
 
-.form-label {
+:where(.home) .form-label {
   display: block;
   margin-bottom: 6px;
   font-size: 14px;
@@ -927,12 +924,12 @@ html {
   color: var(--text-main);
 }
 
-.form-group {
+:where(.home) .form-group {
   margin-bottom: 20px;
 }
 
-.form-group input,
-.form-group textarea {
+:where(.home) .form-group input,
+:where(.home) .form-group textarea {
   width: 100%;
   padding: 14px 16px;
   border: 1px solid var(--border-color);
@@ -944,29 +941,29 @@ html {
   color: var(--text-main);
 }
 
-.form-group input:focus,
-.form-group textarea:focus {
+:where(.home) .form-group input:focus,
+:where(.home) .form-group textarea:focus {
   outline: none;
   border-color: #ff8c00;
   box-shadow: 0 0 0 3px rgba(255, 140, 0, 0.12);
   background: var(--bg-main);
 }
 
-.form-group textarea {
+:where(.home) .form-group textarea {
   resize: vertical;
   min-height: 280px;
 }
 
-.contact-form button {
+:where(.home) .contact-form button {
   width: 100%;
 }
 
-.contact-form button:disabled {
+:where(.home) .contact-form button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
-.submit-message {
+:where(.home) .submit-message {
   margin-top: 16px;
   padding: 12px;
   border-radius: 8px;
@@ -975,13 +972,13 @@ html {
   font-weight: 500;
 }
 
-.submit-message.success {
+:where(.home) .submit-message.success {
   background: rgba(34, 197, 94, 0.1);
   color: #16a34a;
   border: 1px solid rgba(34, 197, 94, 0.25);
 }
 
-.submit-message.error {
+:where(.home) .submit-message.error {
   background: rgba(239, 68, 68, 0.1);
   color: #dc2626;
   border: 1px solid rgba(239, 68, 68, 0.25);
@@ -989,15 +986,15 @@ html {
 
 /* ✅ MOBİL DÜZELTME (KRİTİK) */
 @media (max-width: 768px) {
-  .team-grid {
+  :where(.home) .team-grid {
     grid-template-columns: 1fr;
   }
 
-  .team-image {
+  :where(.home) .team-image {
     height: 220px;
   }
 
-  .team-socials {
+  :where(.home) .team-socials {
     position: absolute;
     bottom: 16px;
     left: 50%;
@@ -1009,7 +1006,7 @@ html {
     z-index: 2;
   }
 
-  .team-socials a {
+  :where(.home) .team-socials a {
     width: 36px;
     height: 36px;
     background: #ff8c00;
@@ -1024,38 +1021,38 @@ html {
     transition: transform 0.2s, box-shadow 0.2s;
   }
 
-  .team-socials a:hover {
+  :where(.home) .team-socials a:hover {
     transform: scale(1.1);
     box-shadow: 0 0 12px rgba(255, 140, 0, 0.7);
     background: #ff6600;
   }
-  .btn-primary,
-  .btn-secondary,
-  .btn-outline {
+  :where(.home) .btn-primary,
+  :where(.home) .btn-secondary,
+  :where(.home) .btn-outline {
     padding: 12px 24px;
     font-size: 15px;
   }
 
-  .hero-buttons {
+  :where(.home) .hero-buttons {
     flex-direction: column;
   }
 
-  .hero-buttons .btn-primary,
-  .hero-buttons .btn-secondary {
+  :where(.home) .hero-buttons .btn-primary,
+  :where(.home) .hero-buttons .btn-secondary {
     width: 100%;
   }
-  .hero-actions {
+  :where(.home) .hero-actions {
     flex-direction: column;
     gap: 12px;
   }
 
-  .hero-actions .btn-primary,
-  .hero-actions .btn-secondary {
+  :where(.home) .hero-actions .btn-primary,
+  :where(.home) .hero-actions .btn-secondary {
     width: 100%;
     justify-content: center;
   }
-  .hero-actions .btn-primary:focus-visible,
-  .hero-actions .btn-secondary:focus-visible {
+  :where(.home) .hero-actions .btn-primary:focus-visible,
+  :where(.home) .hero-actions .btn-secondary:focus-visible {
     outline: 3px solid #ff8c00;
     outline-offset: 3px;
   }
@@ -1064,131 +1061,131 @@ html {
    ACTIVE STATES (Tıklama anı)
    ========================================== */
 
-  .hero-actions .btn-primary:active {
+  :where(.home) .hero-actions .btn-primary:active {
     transform: translateY(-1px);
     box-shadow: 0 6px 16px rgba(255, 120, 0, 0.4);
   }
 
-  .hero-actions .btn-secondary:active {
+  :where(.home) .hero-actions .btn-secondary:active {
     transform: translateY(-1px);
   }
 }
 
 @media (max-width: 900px) {
-  .hero-anka {
+  :where(.home) .hero-anka {
     min-height: 55vh;
     background-size: cover; /* mobilde daha dolu dursun */
   }
 
-  .hero-title {
+  :where(.home) .hero-title {
     font-size: 34px;
     letter-spacing: 4px;
   }
 
-  .hero-sub {
+  :where(.home) .hero-sub {
     font-size: 14px;
   }
 
-  .hero-text {
+  :where(.home) .hero-text {
     padding: 32px 20px 40px;
   }
 
-  .hero-text h2 {
+  :where(.home) .hero-text h2 {
     font-size: 24px;
   }
 
-  .hero-text p {
+  :where(.home) .hero-text p {
     font-size: 14.5px;
   }
 
-  .hero-actions {
+  :where(.home) .hero-actions {
     flex-direction: column;
     align-items: flex-start;
   }
-  .hero-actions .btn-primary,
-  .hero-actions .btn-secondary {
+  :where(.home) .hero-actions .btn-primary,
+  :where(.home) .hero-actions .btn-secondary {
     padding: 12px 24px;
     font-size: 14px;
   }
 
-  .hero-split {
+  :where(.home) .hero-split {
     grid-template-columns: 1fr;
   }
 
-  .hero-text-right {
+  :where(.home) .hero-text-right {
     display: none; /* mobilde sade dursun */
   }
 
-  .hero-text.hero-split {
+  :where(.home) .hero-text.hero-split {
     grid-template-columns: 1fr;
     padding: 60px 24px;
   }
 
-  .hero-mini-image {
+  :where(.home) .hero-mini-image {
     width: 100%;
     max-width: 420px;
     height: 300px;
   }
 
-  .hero-socials {
+  :where(.home) .hero-socials {
     bottom: 12px; /* biraz daha aşağı */
     gap: 12px;
   }
 
-  .hero-socials a {
+  :where(.home) .hero-socials a {
     width: 36px;
     height: 36px;
     background: radial-gradient(circle at top, #ffb35c, #ff7a00 70%, #b84b00);
     box-shadow: 0 0 6px rgba(255, 140, 0, 0.6), 0 0 14px rgba(255, 140, 0, 0.4);
   }
 
-  .hero-socials svg {
+  :where(.home) .hero-socials svg {
     width: 16px;
     height: 16px;
   }
 
-  .home-about-inner {
+  :where(.home) .home-about-inner {
     grid-template-columns: 1fr;
     gap: 40px;
   }
 
-  .about-highlights {
+  :where(.home) .about-highlights {
     grid-template-columns: 1fr;
   }
 
-  .about-stats {
+  :where(.home) .about-stats {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .stat-item {
+  :where(.home) .stat-item {
     min-width: unset;
   }
 
   /* GRID → TEK KOLON */
-  .team-grid {
+  :where(.home) .team-grid {
     grid-template-columns: 1fr;
     gap: 24px;
   }
 
-  .team-card {
+  :where(.home) .team-card {
     width: 100%;
     max-width: 320px;
     margin: auto;
   }
 
   /* RESİM BOYUT */
-  .team-image {
+  :where(.home) .team-image {
     border-radius: 16px;
   }
 
-  .team-image img {
+  :where(.home) .team-image img {
     border-radius: 16px;
     pointer-events: none; /* resim yine tıklanmaz */
   }
 
   /* MOBİLDE İKONLAR HER ZAMAN GÖRÜNÜR */
-  .team-socials {
+  :where(.home) .team-socials {
     opacity: 1;
     background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
     align-items: flex-end;
@@ -1197,116 +1194,116 @@ html {
   }
 
   /* İKONLAR */
-  .team-socials a {
+  :where(.home) .team-socials a {
     width: 38px;
     height: 38px;
   }
 
-  .team-socials svg {
+  :where(.home) .team-socials svg {
     width: 18px;
     height: 18px;
   }
 
   /* İSİM & GÖREV ORTALA */
-  .team-card h4,
-  .team-card p {
+  :where(.home) .team-card h4,
+  :where(.home) .team-card p {
     text-align: center;
   }
 
-  .team-card p {
+  :where(.home) .team-card p {
     font-size: 13px;
     opacity: 0.75;
   }
 
   /* TAKIMLAR & ETKİNLİKLER MOBİL */
-  .home-teams-events {
+  :where(.home) .home-teams-events {
     padding: 60px 20px;
   }
 
-  .section-header h2 {
+  :where(.home) .section-header h2 {
     font-size: 28px;
   }
 
-  .section-header p {
+  :where(.home) .section-header p {
     font-size: 15px;
   }
   /* TAKIMLAR MOBİL */
-  .home-teams {
+  :where(.home) .home-teams {
     padding: 60px 20px;
   }
 
-  .teams-grid {
+  :where(.home) .teams-grid {
     grid-template-columns: 1fr;
     gap: 24px;
   }
 
   /* ETKİNLİKLER MOBİL */
-  .home-etkinlikler {
+  :where(.home) .home-etkinlikler {
     padding: 60px 20px;
   }
 
-  .etkinlik-grid {
+  :where(.home) .etkinlik-grid {
     grid-template-columns: 1fr;
     gap: 24px;
   }
 
   /* İLETİŞİM MOBİL */
-  .home-contact {
+  :where(.home) .home-contact {
     padding: 60px 20px;
   }
 
-  .contact-grid {
+  :where(.home) .contact-grid {
     grid-template-columns: 1fr;
     gap: 40px;
   }
 
-  .contact-info {
+  :where(.home) .contact-info {
     gap: 24px;
   }
 
-  .contact-item h4 {
+  :where(.home) .contact-item h4 {
     font-size: 16px;
   }
 
-  .contact-item p {
+  :where(.home) .contact-item p {
     font-size: 14px;
   }
 
-  .contact-form {
+  :where(.home) .contact-form {
     padding: 28px 20px;
   }
 
-  .form-group input,
-  .form-group textarea {
+  :where(.home) .form-group input,
+  :where(.home) .form-group textarea {
     padding: 12px 14px;
     font-size: 14px;
   }
 
   /* MOBİLDE SOSYAL MEDYA İKONLARI */
-  .contact-socials {
+  :where(.home) .contact-socials {
     gap: 12px;
   }
 
-  .social-icon-link {
+  :where(.home) .social-icon-link {
     width: 40px;
     height: 40px;
   }
 
-  .social-icon-link svg {
+  :where(.home) .social-icon-link svg {
     width: 18px;
     height: 18px;
     fill: currentColor;
   }
 
-  .social-icon-link svg path {
+  :where(.home) .social-icon-link svg path {
     fill: currentColor;
   }
 
-  .location-text {
+  :where(.home) .location-text {
     font-size: 13px;
   }
 
-  .map-container iframe {
+  :where(.home) .map-container iframe {
     height: 220px;
   }
 }
@@ -1316,10 +1313,10 @@ html {
 ========================== */
 
 /* Ensure all btn-outline buttons look the same */
-.btn-outline,
-a.btn-outline,
-.about-content .btn-outline,
-.team-cta .btn-outline {
+:where(.home) .btn-outline,
+:where(.home) a.btn-outline,
+:where(.home) .about-content .btn-outline,
+:where(.home) .team-cta .btn-outline {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1338,10 +1335,10 @@ a.btn-outline,
   text-align: center;
 }
 
-.btn-outline:hover,
-a.btn-outline:hover,
-.about-content .btn-outline:hover,
-.team-cta .btn-outline:hover {
+:where(.home) .btn-outline:hover,
+:where(.home) a.btn-outline:hover,
+:where(.home) .about-content .btn-outline:hover,
+:where(.home) .team-cta .btn-outline:hover {
   filter: brightness(1.08);
   transform: translateY(-2px);
   box-shadow: 0 10px 26px rgba(255, 120, 0, 0.45);
@@ -1350,12 +1347,12 @@ a.btn-outline:hover,
 /* =========================
    SSS (FAQ)
 ========================== */
-.home-faq {
+:where(.home) .home-faq {
   padding: 80px 20px;
   background: var(--bg-main);
 }
 
-.faq-list {
+:where(.home) .faq-list {
   max-width: 800px;
   margin: 0 auto;
   display: flex;
@@ -1363,7 +1360,7 @@ a.btn-outline:hover,
   gap: 12px;
 }
 
-.faq-item {
+:where(.home) .faq-item {
   padding: 20px 22px;
   border-radius: 12px;
   background: var(--bg-soft);
@@ -1372,12 +1369,12 @@ a.btn-outline:hover,
   transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.faq-item[open] {
+:where(.home) .faq-item[open] {
   border-color: rgba(255, 140, 0, 0.4);
   box-shadow: 0 4px 16px rgba(255, 140, 0, 0.1);
 }
 
-.faq-item summary {
+:where(.home) .faq-item summary {
   font-weight: 600;
   font-size: 16px;
   color: var(--text-main);
@@ -1389,9 +1386,9 @@ a.btn-outline:hover,
   gap: 12px;
 }
 
-.faq-item summary::-webkit-details-marker { display: none; }
+:where(.home) .faq-item summary::-webkit-details-marker { display: none; }
 
-.faq-item summary::after {
+:where(.home) .faq-item summary::after {
   content: "+";
   font-size: 20px;
   font-weight: 400;
@@ -1400,11 +1397,11 @@ a.btn-outline:hover,
   transition: transform 0.25s ease;
 }
 
-.faq-item[open] summary::after {
+:where(.home) .faq-item[open] summary::after {
   transform: rotate(45deg);
 }
 
-.faq-item p {
+:where(.home) .faq-item p {
   margin-top: 14px;
   color: var(--text-main);
   opacity: 0.75;
@@ -1413,12 +1410,12 @@ a.btn-outline:hover,
 }
 
 /* Team CTA specific - center the button */
-.team-cta {
+:where(.home) .team-cta {
   text-align: center;
   margin-top: 40px;
 }
 
-.team-cta .btn-outline {
+:where(.home) .team-cta .btn-outline {
   margin-top: 0;
 }
 
@@ -1427,9 +1424,9 @@ a.btn-outline:hover,
 ========================== */
 
 /* PRIMARY BUTTON - Orange solid */
-.btn-primary,
-.btn-primary-active,
-a.btn-primary {
+:where(.home) .btn-primary,
+:where(.home) .btn-primary-active,
+:where(.home) a.btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1447,18 +1444,18 @@ a.btn-primary {
   text-align: center;
 }
 
-.btn-primary:hover,
-.btn-primary-active:hover,
-a.btn-primary:hover {
+:where(.home) .btn-primary:hover,
+:where(.home) .btn-primary-active:hover,
+:where(.home) a.btn-primary:hover {
   filter: brightness(1.08);
   transform: translateY(-2px);
   box-shadow: 0 10px 26px rgba(255, 120, 0, 0.45);
 }
 
 /* SECONDARY BUTTON - White with orange border */
-.btn-secondary,
-.btn-secondary-hover,
-a.btn-secondary {
+:where(.home) .btn-secondary,
+:where(.home) .btn-secondary-hover,
+:where(.home) a.btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1476,9 +1473,9 @@ a.btn-secondary {
   text-align: center;
 }
 
-.btn-secondary:hover,
-.btn-secondary-hover:hover,
-a.btn-secondary:hover {
+:where(.home) .btn-secondary:hover,
+:where(.home) .btn-secondary-hover:hover,
+:where(.home) a.btn-secondary:hover {
   background: #ff8c00;
   color: #fff;
   border-color: #ff8c00;
@@ -1487,7 +1484,7 @@ a.btn-secondary:hover {
 }
 
 /* Hero specific buttons side by side */
-.hero-buttons {
+:where(.home) .hero-buttons {
   display: flex;
   gap: 16px;
   flex-wrap: wrap;
@@ -1495,7 +1492,7 @@ a.btn-secondary:hover {
   margin-top: 32px;
 }
 
-.hero-buttons .btn-primary,
-.hero-buttons .btn-secondary {
+:where(.home) .hero-buttons .btn-primary,
+:where(.home) .hero-buttons .btn-secondary {
   margin: 0;
 }

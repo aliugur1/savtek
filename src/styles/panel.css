@@ -1,6 +1,6 @@
-:root {
-  --panel-bg: rgba(255, 255, 255, 0.92);
-  --panel-border: rgba(0, 0, 0, 0.08);
+.panel-page {
+  --panel-bg: var(--card-bg);
+  --panel-border: var(--line);
   --panel-shadow: 0 20px 70px rgba(0, 0, 0, 0.12);
   --panel-muted: #666;
 }
@@ -9,7 +9,7 @@
   padding: 28px 0 60px;
 }
 
-.panel-header {
+:where(.panel-page) .panel-header {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -17,41 +17,41 @@
   margin-bottom: 18px;
 }
 
-.panel-title {
+:where(.panel-page) .panel-title {
   margin: 0;
   font-size: 26px;
 }
 
-.panel-subtitle {
+:where(.panel-page) .panel-subtitle {
   margin: 6px 0 0;
   color: var(--panel-muted);
   font-size: 14px;
 }
 
-.panel-badges {
+:where(.panel-page) .panel-badges {
   display: flex;
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
 }
 
-.panel-badge {
+:where(.panel-page) .panel-badge {
   padding: 8px 10px;
   border-radius: 999px;
   border: 1px solid var(--panel-border);
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--card-bg);
   font-weight: 700;
   font-size: 12px;
 }
 
-.panel-grid {
+:where(.panel-page) .panel-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   margin: 16px 0 18px;
 }
 
-.panel-card {
+:where(.panel-page) .panel-card {
   background: var(--panel-bg);
   border: 1px solid var(--panel-border);
   border-radius: 16px;
@@ -59,18 +59,18 @@
   padding: 14px;
 }
 
-.panel-card-label {
+:where(.panel-page) .panel-card-label {
   font-size: 12px;
   color: var(--panel-muted);
 }
 
-.panel-card-value {
+:where(.panel-page) .panel-card-value {
   margin-top: 6px;
   font-size: 18px;
   font-weight: 900;
 }
 
-.panel-shell {
+:where(.panel-page) .panel-shell {
   background: var(--panel-bg);
   border: 1px solid var(--panel-border);
   border-radius: 18px;
@@ -78,11 +78,11 @@
   overflow: hidden;
 }
 
-.panel-tabs {
+:where(.panel-page) .panel-tabs {
   display: flex;
   gap: 6px;
   padding: 10px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom: 1px solid var(--line);
   background: linear-gradient(
     90deg,
     rgba(255, 152, 0, 0.14),
@@ -90,7 +90,7 @@
   );
 }
 
-.panel-tab {
+:where(.panel-page) .panel-tab {
   flex: 1;
   padding: 10px 12px;
   border-radius: 12px;
@@ -102,68 +102,68 @@
   transition: var(--transition-smooth);
 }
 
-.panel-tab.active {
+:where(.panel-page) .panel-tab.active {
   border-color: rgba(255, 152, 0, 0.35);
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--card-bg);
 }
 
-.panel-body {
+:where(.panel-page) .panel-body {
   padding: 16px;
 }
 
-.panel-section-title {
+:where(.panel-page) .panel-section-title {
   margin: 0 0 10px;
   font-size: 16px;
 }
 
-.panel-form {
+:where(.panel-page) .panel-form {
   display: grid;
   gap: 10px;
   margin-bottom: 14px;
 }
 
-.panel-row {
+:where(.panel-page) .panel-row {
   display: grid;
   gap: 10px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.panel-label {
+:where(.panel-page) .panel-label {
   display: grid;
   gap: 6px;
   font-size: 13px;
-  color: #333;
+  color: var(--heading);
 }
 
-.panel-input,
-.panel-textarea {
+:where(.panel-page) .panel-input,
+:where(.panel-page) .panel-textarea {
   width: 100%;
   padding: 12px 12px;
   border-radius: 12px;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--line);
+  background: var(--card-bg);
   outline: none;
   font-size: 14px;
 }
 
-.panel-textarea {
+:where(.panel-page) .panel-textarea {
   min-height: 110px;
   resize: vertical;
 }
 
-.panel-input:focus,
-.panel-textarea:focus {
+:where(.panel-page) .panel-input:focus,
+:where(.panel-page) .panel-textarea:focus {
   border-color: rgba(255, 152, 0, 0.7);
   box-shadow: 0 0 0 4px rgba(255, 152, 0, 0.18);
 }
 
-.panel-actions {
+:where(.panel-page) .panel-actions {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
 }
 
-.panel-primary {
+:where(.panel-page) .panel-primary {
   padding: 12px 14px;
   border-radius: 12px;
   border: none;
@@ -173,16 +173,16 @@
   background: linear-gradient(90deg, #ff9800, #f57c00);
 }
 
-.panel-secondary {
+:where(.panel-page) .panel-secondary {
   padding: 12px 14px;
   border-radius: 12px;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--line);
+  background: var(--card-bg);
   cursor: pointer;
   font-weight: 900;
 }
 
-.panel-danger {
+:where(.panel-page) .panel-danger {
   padding: 12px 14px;
   border-radius: 12px;
   border: 1px solid rgba(239, 68, 68, 0.28);
@@ -192,31 +192,31 @@
   color: #991b1b;
 }
 
-.panel-table {
+:where(.panel-page) .panel-table {
   width: 100%;
   border-collapse: collapse;
   overflow: hidden;
 }
 
-.panel-table th,
-.panel-table td {
+:where(.panel-page) .panel-table th,
+:where(.panel-page) .panel-table td {
   padding: 10px 8px;
   text-align: left;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom: 1px solid var(--line);
   font-size: 13px;
 }
 
-.panel-table th {
-  color: #444;
+:where(.panel-page) .panel-table th {
+  color: var(--text-soft);
   font-size: 12px;
 }
 
-.panel-muted {
+:where(.panel-page) .panel-muted {
   color: var(--panel-muted);
   font-size: 13px;
 }
 
-.panel-alert {
+:where(.panel-page) .panel-alert {
   padding: 10px 12px;
   border-radius: 12px;
   background: rgba(239, 68, 68, 0.08);
@@ -225,150 +225,150 @@
   font-size: 13px;
 }
 
-.panel-docs {
+:where(.panel-page) .panel-docs {
   display: grid;
   gap: 14px;
 }
 
-.panel-doc-year {
-  border: 1px solid rgba(0, 0, 0, 0.06);
+:where(.panel-page) .panel-doc-year {
+  border: 1px solid var(--line);
   border-radius: 14px;
   overflow: hidden;
   background: rgba(255, 255, 255, 0.75);
 }
 
-.panel-doc-year-title {
+:where(.panel-page) .panel-doc-year-title {
   padding: 10px 12px;
   font-weight: 900;
   font-size: 13px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom: 1px solid var(--line);
   background: rgba(255, 152, 0, 0.08);
 }
 
-.panel-doc-list {
+:where(.panel-page) .panel-doc-list {
   display: grid;
 }
 
-.panel-doc-item {
+:where(.panel-page) .panel-doc-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   padding: 12px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom: 1px solid var(--line);
 }
 
-.panel-doc-item:last-child {
+:where(.panel-page) .panel-doc-item:last-child {
   border-bottom: none;
 }
 
-.panel-doc-title {
+:where(.panel-page) .panel-doc-title {
   font-weight: 900;
   font-size: 13px;
 }
 
-.panel-doc-meta {
+:where(.panel-page) .panel-doc-meta {
   margin-top: 4px;
   font-size: 12px;
   color: var(--panel-muted);
 }
 
-.panel-doc-actions {
+:where(.panel-page) .panel-doc-actions {
   display: flex;
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
 }
 
-.panel-doc-link {
+:where(.panel-page) .panel-doc-link {
   padding: 10px 12px;
   border-radius: 12px;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--line);
+  background: var(--card-bg);
   text-decoration: none;
-  color: #111;
+  color: var(--heading);
   font-weight: 900;
   font-size: 13px;
 }
 
-.panel-subsection-title {
+:where(.panel-page) .panel-subsection-title {
   margin: 18px 0 10px;
   font-size: 13px;
   font-weight: 900;
-  color: #111;
+  color: var(--heading);
 }
 
-.panel-chip-list {
+:where(.panel-page) .panel-chip-list {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
 }
 
-.panel-chip {
+:where(.panel-page) .panel-chip {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   padding: 8px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--line);
+  background: var(--card-bg);
   font-size: 13px;
   font-weight: 800;
 }
 
-.panel-chip-x {
+:where(.panel-page) .panel-chip-x {
   width: 26px;
   height: 26px;
   border-radius: 999px;
-  border: 1px solid rgba(0, 0, 0, 0.12);
+  border: 1px solid var(--line);
   background: rgba(0, 0, 0, 0.04);
   cursor: pointer;
   font-weight: 900;
 }
 
-.panel-gallery {
+:where(.panel-page) .panel-gallery {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
 }
 
-.panel-gallery-item {
+:where(.panel-page) .panel-gallery-item {
   position: relative;
   border-radius: 14px;
   overflow: hidden;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--line);
+  background: var(--card-bg);
 }
 
-.panel-gallery-item img {
+:where(.panel-page) .panel-gallery-item img {
   width: 100%;
   height: 120px;
   object-fit: cover;
   display: block;
 }
 
-.panel-gallery-item .panel-chip-x {
+:where(.panel-page) .panel-gallery-item .panel-chip-x {
   position: absolute;
   top: 8px;
   right: 8px;
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--card-bg);
 }
 
 @media (max-width: 900px) {
-  .panel-grid {
+  :where(.panel-page) .panel-grid {
     grid-template-columns: 1fr;
   }
 
-  .panel-header {
+  :where(.panel-page) .panel-header {
     flex-direction: column;
     align-items: flex-start;
   }
 
-  .panel-row {
+  :where(.panel-page) .panel-row {
     grid-template-columns: 1fr;
   }
 
-  .panel-tab {
+  :where(.panel-page) .panel-tab {
     font-size: 12px;
     padding: 10px;
   }

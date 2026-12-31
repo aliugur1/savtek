@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { getSponsorById, saveSponsor } from "../lib/dataService";
+import { createLog } from "../utils/adminLogger";
 import "../styles/admin.css";
 
 function AdminSponsorForm() {
@@ -34,7 +35,8 @@ function AdminSponsorForm() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    await saveSponsor(formData);
+    const saved = await saveSponsor(formData);
+    createLog(isEdit ? "update" : "create", "sponsor", saved?.id ?? id, { name: formData.name });
     navigate("/admin/sponsorlar");
   };
 

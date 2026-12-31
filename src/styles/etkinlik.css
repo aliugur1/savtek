@@ -7,13 +7,13 @@
   min-height: 100vh;
 }
 
-.container {
+:where(.etkinlik-page) .container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 40px;
 }
 
-.section-label {
+:where(.etkinlik-page) .section-label {
   display: inline-block;
   color: #ff8c00;
   font-size: 12px;
@@ -26,24 +26,24 @@
 /* =========================
    HERO
 ========================== */
-.etkinlik-hero {
+:where(.etkinlik-page) .etkinlik-hero {
   padding: 140px 40px 60px;
-  background: linear-gradient(135deg, #fafafa 0%, #ffffff 100%);
+  background: var(--surface-soft);
   text-align: center;
 }
 
-.etkinlik-hero h1 {
+:where(.etkinlik-page) .etkinlik-hero h1 {
   font-size: 56px;
   font-weight: 800;
-  color: #111;
+  color: var(--heading);
   margin-bottom: 20px;
   letter-spacing: -1px;
 }
 
-.hero-subtitle {
+:where(.etkinlik-page) .hero-subtitle {
   font-size: 18px;
   line-height: 1.7;
-  color: #666;
+  color: var(--text-soft);
   max-width: 700px;
   margin: 0 auto;
 }
@@ -51,40 +51,40 @@
 /* =========================
    KATEGORİ FİLTRE
 ========================== */
-.etkinlik-filters {
+:where(.etkinlik-page) .etkinlik-filters {
   padding: 40px 40px;
-  background: #fff;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--line);
   position: sticky;
   top: 80px;
   z-index: 100;
 }
 
-.category-pills {
+:where(.etkinlik-page) .category-pills {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
   justify-content: center;
 }
 
-.category-pill {
+:where(.etkinlik-page) .category-pill {
   padding: 10px 24px;
   font-size: 14px;
   font-weight: 600;
-  color: #666;
-  background: #f5f5f5;
+  color: var(--text-soft);
+  background: var(--surface-muted);
   border: 2px solid transparent;
   border-radius: 30px;
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
-.category-pill:hover {
+:where(.etkinlik-page) .category-pill:hover {
   background: #ffe8d1;
   color: #ff8c00;
 }
 
-.category-pill.active {
+:where(.etkinlik-page) .category-pill.active {
   background: #ff8c00;
   color: #fff;
   border-color: #ff8c00;
@@ -93,19 +93,19 @@
 /* =========================
    ETKİNLİK GRID
 ========================== */
-.etkinlik-grid-section {
+:where(.etkinlik-page) .etkinlik-grid-section {
   padding: 80px 40px;
-  background: #fff;
+  background: var(--card-bg);
 }
 
-.etkinlik-grid {
+:where(.etkinlik-page) .etkinlik-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
   gap: 40px;
 }
 
-.etkinlik-card {
-  background: #fff;
+:where(.etkinlik-page) .etkinlik-card {
+  background: var(--card-bg);
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
@@ -114,33 +114,33 @@
   flex-direction: column;
 }
 
-.etkinlik-card:hover {
+:where(.etkinlik-page) .etkinlik-card:hover {
   transform: translateY(-8px);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
 }
 
 /* ETKİNLİK GÖRSEL */
-.etkinlik-image {
+:where(.etkinlik-page) .etkinlik-image {
   position: relative;
   width: 100%;
   height: 240px;
   overflow: hidden;
   display: block;
-  background: linear-gradient(135deg, #e8e8e8, #f5f5f5);
+  background: var(--surface-muted);
 }
 
-.etkinlik-image img {
+:where(.etkinlik-page) .etkinlik-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 0.3s ease;
 }
 
-.etkinlik-card:hover .etkinlik-image img {
+:where(.etkinlik-page) .etkinlik-card:hover .etkinlik-image img {
   transform: scale(1.05);
 }
 
-.category-badge {
+:where(.etkinlik-page) .category-badge {
   position: absolute;
   top: 16px;
   left: 16px;
@@ -155,7 +155,7 @@
   backdrop-filter: blur(10px);
 }
 
-.team-event-badge {
+:where(.etkinlik-page) .team-event-badge {
   position: absolute;
   top: 16px;
   right: 16px;
@@ -169,14 +169,14 @@
   backdrop-filter: blur(10px);
 }
 
-.team-event-team {
+:where(.etkinlik-page) .team-event-team {
   margin: 0 0 10px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 6px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--line);
   background: rgba(255, 152, 0, 0.08);
   color: #7a4b00;
   font-size: 12px;
@@ -184,52 +184,52 @@
 }
 
 /* ETKİNLİK İÇERİK */
-.etkinlik-content {
+:where(.etkinlik-page) .etkinlik-content {
   padding: 28px 24px;
   display: flex;
   flex-direction: column;
   flex: 1;
 }
 
-.etkinlik-meta {
+:where(.etkinlik-page) .etkinlik-meta {
   display: flex;
   align-items: center;
   gap: 4px;
   font-size: 13px;
-  color: #999;
+  color: var(--text-soft);
   margin-bottom: 12px;
 }
 
-.etkinlik-date {
+:where(.etkinlik-page) .etkinlik-date {
   font-weight: 600;
 }
 
-.etkinlik-author {
-  color: #bbb;
+:where(.etkinlik-page) .etkinlik-author {
+  color: var(--text-soft);
 }
 
-.etkinlik-content h3 {
+:where(.etkinlik-page) .etkinlik-content h3 {
   font-size: 22px;
   font-weight: 700;
-  color: #111;
+  color: var(--heading);
   margin-bottom: 12px;
   line-height: 1.3;
   transition: color 0.3s ease;
 }
 
-.etkinlik-content a:hover h3 {
+:where(.etkinlik-page) .etkinlik-content a:hover h3 {
   color: #ff8c00;
 }
 
-.etkinlik-content p {
+:where(.etkinlik-page) .etkinlik-content p {
   font-size: 15px;
   line-height: 1.7;
-  color: #666;
+  color: var(--text-soft);
   margin-bottom: 20px;
   flex: 1;
 }
 
-.read-more {
+:where(.etkinlik-page) .read-more {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -241,108 +241,108 @@
   margin-top: auto;
 }
 
-.read-more:hover {
+:where(.etkinlik-page) .read-more:hover {
   gap: 12px;
   color: #ff6600;
 }
 
 /* BOŞ DURUM */
-.no-posts {
+:where(.etkinlik-page) .no-posts {
   text-align: center;
   padding: 60px 20px;
 }
 
-.no-posts p {
+:where(.etkinlik-page) .no-posts p {
   font-size: 18px;
-  color: #999;
+  color: var(--text-soft);
 }
 /* =========================
    ETKİNLİK MOBİL
 ========================== */
 
 @media (max-width: 900px) {
-  .container {
+  :where(.etkinlik-page) .container {
     padding: 0 20px;
   }
 
   /* HERO */
-  .etkinlik-hero {
+  :where(.etkinlik-page) .etkinlik-hero {
     padding: 100px 20px 50px;
   }
 
-  .etkinlik-hero h1 {
+  :where(.etkinlik-page) .etkinlik-hero h1 {
     font-size: 36px;
   }
 
-  .hero-subtitle {
+  :where(.etkinlik-page) .hero-subtitle {
     font-size: 16px;
   }
 
   /* KATEGORİ FİLTRE */
-  .etkinlik-filters {
+  :where(.etkinlik-page) .etkinlik-filters {
     padding: 24px 20px;
     top: 60px;
   }
 
-  .category-pills {
+  :where(.etkinlik-page) .category-pills {
     gap: 8px;
     justify-content: flex-start;
   }
 
-  .category-pill {
+  :where(.etkinlik-page) .category-pill {
     padding: 8px 18px;
     font-size: 13px;
   }
 
   /* ETKİNLİK GRID */
-  .etkinlik-grid-section {
+  :where(.etkinlik-page) .etkinlik-grid-section {
     padding: 60px 20px;
   }
 
-  .etkinlik-grid {
+  :where(.etkinlik-page) .etkinlik-grid {
     grid-template-columns: 1fr;
     gap: 28px;
   }
 
-  .etkinlik-image {
+  :where(.etkinlik-page) .etkinlik-image {
     height: 200px;
   }
 
-  .category-badge {
+  :where(.etkinlik-page) .category-badge {
     top: 12px;
     left: 12px;
     padding: 5px 12px;
     font-size: 10px;
   }
 
-  .etkinlik-content {
+  :where(.etkinlik-page) .etkinlik-content {
     padding: 24px 20px;
   }
 
-  .etkinlik-meta {
+  :where(.etkinlik-page) .etkinlik-meta {
     font-size: 12px;
   }
 
-  .etkinlik-content h3 {
+  :where(.etkinlik-page) .etkinlik-content h3 {
     font-size: 20px;
   }
 
-  .etkinlik-content p {
+  :where(.etkinlik-page) .etkinlik-content p {
     font-size: 14px;
   }
 
-  .read-more {
+  :where(.etkinlik-page) .read-more {
     font-size: 14px;
   }
 
-  .no-posts p {
+  :where(.etkinlik-page) .no-posts p {
     font-size: 16px;
   }
 }
 
 /* TABLET (768px - 900px) */
 @media (min-width: 768px) and (max-width: 900px) {
-  .etkinlik-grid {
+  :where(.etkinlik-page) .etkinlik-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 32px;
   }

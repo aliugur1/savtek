@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { getEkip, softDeleteEkipMember } from "../lib/dataService";
+import { matches } from "../utils/text";
+import { createLog } from "../utils/adminLogger";
 import "../styles/admin.css";
 import { avatar } from "../lib/avatar";
 
@@ -16,6 +18,7 @@ function AdminEkip() {
   const handleDelete = async (id) => {
     if (window.confirm("Bu üyeyi silmek istediğinizden emin misiniz?")) {
       await softDeleteEkipMember(id);
+      createLog("delete", "ekip", id);
       refresh();
     }
   };
@@ -23,8 +26,7 @@ function AdminEkip() {
   // Filter
   const filteredEkip = ekipUyeleri.filter((e) => {
     const matchesSearch =
-      e.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      e.role.toLowerCase().includes(searchTerm.toLowerCase());
+      matches(searchTerm, e.name, e.role);
     const matchesFilter = filterRole === "Tümü" || e.category === filterRole;
     return matchesSearch && matchesFilter;
   });

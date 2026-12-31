@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { NavLink, Outlet, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/useAuth";
 import "../styles/admin.css";
@@ -6,6 +7,17 @@ function AdminLayout() {
   const navigate = useNavigate();
   const location = useLocation();
   const { signOut } = useAuth();
+
+  const [error, setError] = useState("");
+
+  // Kaydetme ve silme hataları sessizce kaybolmasın
+  useEffect(() => {
+    const show = (e) => setError(e.reason?.message || "Beklenmeyen bir hata oluştu.");
+    window.addEventListener("unhandledrejection", show);
+    return () => window.removeEventListener("unhandledrejection", show);
+  }, []);
+
+  useEffect(() => { setError(""); }, [location.pathname]);
 
   const menuItems = [
     { name: "Genel Bakış", path: "/admin", icon: "🏠", exact: true },
@@ -70,6 +82,11 @@ function AdminLayout() {
       {/* MAIN CONTENT AREA */}
       <div className="admin-main">
         <div className="admin-content">
+          {error && (
+            <div className="form-error-banner" role="alert">
+              İşlem tamamlanamadı: {error}
+            </div>
+          )}
           <Outlet />
         </div>
       </div>

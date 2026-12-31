@@ -19,6 +19,7 @@ function KVKKConsent() {
   const handleAccept = () => {
     localStorage.setItem("kvkk-consent", "accepted");
     localStorage.setItem("kvkk-consent-date", new Date().toISOString());
+    window.dispatchEvent(new Event("kvkk-consent"));
     setShowBanner(false);
   };
 

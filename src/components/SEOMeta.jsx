@@ -29,7 +29,7 @@ function SEOMeta({
     updateMetaTag("description", description);
     updateMetaTag(
       "keywords",
-      "SAVTEK, savunma teknolojileri, KTO Karatay Üniversitesi, TEKNOFEST, mühendislik, öğrenci topluluğu"
+      "SAVTEK, savunma teknolojileri, Konya Teknik Üniversitesi, TEKNOFEST, mühendislik, öğrenci topluluğu"
     );
 
     // Open Graph tags

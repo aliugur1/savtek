@@ -5,7 +5,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--card-bg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -49,6 +49,6 @@
 .loading-message {
   margin-top: 16px;
   font-size: 16px;
-  color: #666;
+  color: var(--text-soft);
   font-weight: 500;
 }

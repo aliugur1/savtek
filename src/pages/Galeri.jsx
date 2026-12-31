@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { getGallery } from "../lib/dataService";
+import SEOMeta from "../components/SEOMeta";
 import "../styles/galeri.css";
 
 function Galeri() {
@@ -28,6 +29,7 @@ function Galeri() {
 
   return (
     <main className="galeri-page">
+      <SEOMeta title="Galeri | SAVTEK" description="SAVTEK yarışma, atölye ve etkinliklerinden kareler." />
       <div className="galeri-header">
         <h1>Medya ve Galeri</h1>
         <p>SAVTEK olarak katıldığımız yarışmalar, atölye çalışmalarımız ve etkinliklerimizden kareler.</p>

@@ -1,5 +1,5 @@
-:root {
-  --giris-card-bg: rgba(255, 255, 255, 0.92);
+.giris-page {
+  --giris-card-bg: var(--card-bg);
   --giris-border: rgba(255, 255, 255, 0.38);
   --giris-shadow: 0 40px 120px rgba(0, 0, 0, 0.38);
 }
@@ -17,7 +17,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url("/hero-anka.png");
+  background-image: url("/hero-anka.webp");
   background-size: cover;
   background-position: center;
   filter: saturate(1.1) contrast(1.05);
@@ -26,7 +26,7 @@
   z-index: 0;
 }
 
-.giris-backdrop {
+:where(.giris-page) .giris-backdrop {
   position: absolute;
   inset: 0;
   background: radial-gradient(
@@ -40,7 +40,7 @@
   z-index: 1;
 }
 
-.giris-card {
+:where(.giris-page) .giris-card {
   position: relative;
   width: min(560px, 100%);
   border-radius: 18px;
@@ -51,9 +51,9 @@
   z-index: 2;
 }
 
-.giris-card-header {
+:where(.giris-page) .giris-card-header {
   padding: 18px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom: 1px solid var(--line);
   background: linear-gradient(
     90deg,
     rgba(255, 152, 0, 0.18),
@@ -61,60 +61,60 @@
   );
 }
 
-.giris-logo-row {
+:where(.giris-page) .giris-logo-row {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.giris-logo {
+:where(.giris-page) .giris-logo {
   width: 54px;
   height: 54px;
   object-fit: contain;
   filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.18));
 }
 
-.giris-title h1 {
+:where(.giris-page) .giris-title h1 {
   margin: 0;
   font-size: 20px;
 }
 
-.giris-title p {
+:where(.giris-page) .giris-title p {
   margin: 4px 0 0;
-  color: #555;
+  color: var(--text-soft);
   font-size: 13px;
 }
 
-.giris-form,
-.giris-loggedin {
+:where(.giris-page) .giris-form,
+:where(.giris-page) .giris-loggedin {
   padding: 16px 18px 18px;
   display: grid;
   gap: 12px;
 }
 
-.giris-label {
+:where(.giris-page) .giris-label {
   display: grid;
   gap: 6px;
   font-size: 13px;
-  color: #333;
+  color: var(--heading);
 }
 
-.giris-input {
+:where(.giris-page) .giris-input {
   width: 100%;
   padding: 12px 12px;
   border-radius: 12px;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--line);
+  background: var(--card-bg);
   outline: none;
   font-size: 14px;
 }
 
-.giris-input:focus {
+:where(.giris-page) .giris-input:focus {
   border-color: rgba(255, 152, 0, 0.7);
   box-shadow: 0 0 0 4px rgba(255, 152, 0, 0.18);
 }
 
-.giris-primary {
+:where(.giris-page) .giris-primary {
   width: 100%;
   padding: 12px 14px;
   border-radius: 12px;
@@ -125,48 +125,48 @@
   background: linear-gradient(90deg, #ff9800, #f57c00);
 }
 
-.giris-primary:disabled {
+:where(.giris-page) .giris-primary:disabled {
   opacity: 0.65;
   cursor: not-allowed;
 }
 
-.giris-secondary {
+:where(.giris-page) .giris-secondary {
   width: 100%;
   padding: 12px 14px;
   border-radius: 12px;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--line);
+  background: var(--card-bg);
   cursor: pointer;
   font-weight: 800;
 }
 
-.giris-actions {
+:where(.giris-page) .giris-actions {
   display: grid;
   gap: 10px;
 }
 
-.giris-userline {
+:where(.giris-page) .giris-userline {
   padding: 12px;
   border-radius: 12px;
   background: rgba(0, 0, 0, 0.04);
 }
 
-.giris-userlabel {
+:where(.giris-page) .giris-userlabel {
   font-size: 12px;
-  color: #666;
+  color: var(--text-soft);
 }
 
-.giris-uservalue {
+:where(.giris-page) .giris-uservalue {
   margin-top: 4px;
   font-weight: 800;
   font-size: 13px;
-  color: #111;
+  color: var(--heading);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.giris-error {
+:where(.giris-page) .giris-error {
   padding: 10px 12px;
   border-radius: 12px;
   background: rgba(239, 68, 68, 0.08);
@@ -175,7 +175,7 @@
   font-size: 13px;
 }
 
-.giris-warning {
+:where(.giris-page) .giris-warning {
   margin: 14px 18px 0;
   padding: 10px 12px;
   border-radius: 12px;
@@ -185,18 +185,18 @@
   font-size: 13px;
 }
 
-.giris-footnote {
+:where(.giris-page) .giris-footnote {
   margin: 0;
   text-align: center;
   font-size: 12px;
-  color: #666;
+  color: var(--text-soft);
 }
 
-.giris-footer {
+:where(.giris-page) .giris-footer {
   padding: 0 18px 18px;
 }
 
-.giris-link {
+:where(.giris-page) .giris-link {
   width: 100%;
   padding: 10px 12px;
   border-radius: 12px;
@@ -207,12 +207,12 @@
 }
 
 @media (max-width: 480px) {
-  .giris-card-header {
+  :where(.giris-page) .giris-card-header {
     padding: 16px;
   }
 
-  .giris-form,
-  .giris-loggedin {
+  :where(.giris-page) .giris-form,
+  :where(.giris-page) .giris-loggedin {
     padding: 14px 16px 16px;
   }
 }

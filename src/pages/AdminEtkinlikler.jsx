@@ -8,6 +8,8 @@ import {
 } from "../utils/softDelete";
 import { createLog } from "../utils/adminLogger";
 import { bulkDelete } from "../utils/bulkOperations";
+import { matches } from "../utils/text";
+import { formatEventDate } from "../utils/date";
 import "../styles/admin.css";
 
 function AdminEtkinlikler() {
@@ -63,20 +65,14 @@ function AdminEtkinlikler() {
 
   // Filter events
   const filteredEvents = etkinlikler.filter((event) => {
-    const matchesSearch = event.title
-      .toLowerCase()
-      .includes(searchTerm.toLowerCase());
+    const matchesSearch = matches(searchTerm, event.title);
     const matchesCategory =
       filterCategory === "Tümü" || event.category === filterCategory;
     return matchesSearch && matchesCategory;
   });
 
   const categories = [
-    "Tümü",
-    "Seminer",
-    "Workshop",
-    "TEKNOFEST",
-    "Teknik Gezi",
+    ...new Set(["Tümü", "Seminer", "Workshop", "TEKNOFEST", "Teknik Gezi", ...etkinlikler.map((e) => e.category).filter(Boolean)]),
   ];
 
   return (
@@ -260,7 +256,7 @@ function AdminEtkinlikler() {
                       {event.category}
                     </span>
                   </td>
-                  <td>{event.date}</td>
+                  <td>{formatEventDate(event.date)}</td>
                   <td>{event.location}</td>
                   <td>
                     <div className="table-actions">

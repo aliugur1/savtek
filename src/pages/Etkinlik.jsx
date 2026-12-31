@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import SEOMeta from "../components/SEOMeta";
 import { getEvents } from "../lib/dataService";
+import { formatEventDate, sortEvents } from "../utils/date";
 import "../styles/etkinlik.css";
 
 const readTeamPanelEvents = () => {
@@ -39,7 +40,7 @@ function Etkinlik() {
   useEffect(() => {
     getEvents().then((base) => {
       const team = readTeamPanelEvents();
-      setEvents([...team, ...base]);
+      setEvents(sortEvents([...team, ...base]));
     });
   }, []);
 
@@ -113,7 +114,7 @@ function Etkinlik() {
                     </Link>
                     <div className="etkinlik-content">
                       <div className="etkinlik-meta">
-                        <span className="etkinlik-date">📅 {event.date}</span>
+                        <span className="etkinlik-date">📅 {formatEventDate(event.date)}</span>
                         {event.location && (
                           <span className="etkinlik-location">
                             📍 {event.location}

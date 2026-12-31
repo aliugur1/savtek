@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { getAnnouncementById, saveAnnouncement } from "../lib/dataService";
+import { createLog } from "../utils/adminLogger";
 import "../styles/admin.css";
 
 function AdminDuyuruForm() {
@@ -38,7 +39,8 @@ function AdminDuyuruForm() {
     setError("");
     try {
       const payload = { ...form, expiresAt: form.expiresAt || null };
-      await saveAnnouncement(isEdit ? { ...payload, id } : payload);
+      const saved = await saveAnnouncement(isEdit ? { ...payload, id } : payload);
+      createLog(isEdit ? "update" : "create", "duyuru", saved?.id ?? id, { name: form.title });
       navigate("/admin/duyurular");
     } catch (err) {
       setError("Kaydetme hatası: " + err.message);

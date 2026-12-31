@@ -1,12 +1,12 @@
 /*SPONSORS SECTION */
-:root {
-  --sponsor-bg: linear-gradient(135deg, #fafafa 0%, #ffffff 100%);
+.sponsors-section {
+  --sponsor-bg: var(--surface-soft);
   --sponsor-card-bg: #ffffff;
   --sponsor-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
   --sponsor-shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.12);
   --primary-color: #ff8c00;
-  --text-dark: #111;
-  --text-medium: #666;
+  --text-dark: var(--heading);
+  --text-medium: var(--text-soft);
 }
 
 /* SECTION CONTAINER */
@@ -68,15 +68,15 @@
 }
 
 /* SPONSOR SLIDER TRACK CONTAINER */
-.sponsors-track-container {
+:where(.sponsors-section) .sponsors-track-container {
   position: relative;
   width: 100%;
   overflow: hidden;
   padding: 40px 0;
 }
 /* Gradient fade kenarlar - sol ve sağ */
-.sponsors-track-container::before,
-.sponsors-track-container::after {
+:where(.sponsors-section) .sponsors-track-container::before,
+:where(.sponsors-section) .sponsors-track-container::after {
   content: "";
   position: absolute;
   top: 0;
@@ -85,17 +85,17 @@
   z-index: 2;
   pointer-events: none;
 }
-.sponsors-track-container::before {
+:where(.sponsors-section) .sponsors-track-container::before {
   left: 0;
-  background: linear-gradient(to right, #fafafa, transparent);
+  background: linear-gradient(to right, var(--surface-soft), transparent);
 }
-.sponsors-track-container::after {
+:where(.sponsors-section) .sponsors-track-container::after {
   right: 0;
-  background: linear-gradient(to left, #fafafa, transparent);
+  background: linear-gradient(to left, var(--surface-soft), transparent);
 }
 
 /* SLIDING TRACK */
-.sponsors-track {
+:where(.sponsors-section) .sponsors-track {
   display: flex;
   gap: 80px;
   width: fit-content;
@@ -105,13 +105,13 @@
 }
 
 /* Hover durduğunda animasyonu durdur */
-.sponsors-track:hover {
+:where(.sponsors-section) .sponsors-track:hover {
   animation-play-state: paused;
 }
 
 /* SPONSOR CARDS */
 
-.sponsor-item {
+:where(.sponsors-section) .sponsor-item {
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -131,7 +131,7 @@
   overflow: hidden;
 }
 /* Hover glow effect */
-.sponsor-item::before {
+:where(.sponsors-section) .sponsor-item::before {
   content: "";
   position: absolute;
   top: 50%;
@@ -143,11 +143,11 @@
   transform: translate(-50%, -50%);
   transition: width 0.5s ease, height 0.5s ease;
 }
-.sponsor-item:hover::before {
+:where(.sponsors-section) .sponsor-item:hover::before {
   width: 300px;
   height: 300px;
 }
-.sponsor-item img {
+:where(.sponsors-section) .sponsor-item img {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
@@ -160,15 +160,15 @@
   z-index: 1;
 }
 /* Hover effects */
-.sponsor-item:hover {
+:where(.sponsors-section) .sponsor-item:hover {
   transform: translateY(-8px) scale(1.02);
   box-shadow: var(--sponsor-shadow-hover);
 }
-.sponsor-item:hover img {
+:where(.sponsors-section) .sponsor-item:hover img {
   filter: grayscale(0%) opacity(1);
   transform: scale(1.08);
 }
-.sponsor-item:active {
+:where(.sponsors-section) .sponsor-item:active {
   transform: translateY(-5px) scale(1);
 }
 
@@ -195,17 +195,17 @@
   .sponsors-section p {
     font-size: 15px;
   }
-  .sponsors-track {
+  :where(.sponsors-section) .sponsors-track {
     gap: 60px;
     animation: scroll-sponsors 25s linear infinite;
   }
-  .sponsor-item {
+  :where(.sponsors-section) .sponsor-item {
     width: 160px;
     height: 100px;
     padding: 20px;
   }
-  .sponsors-track-container::before,
-  .sponsors-track-container::after {
+  :where(.sponsors-section) .sponsors-track-container::before,
+  :where(.sponsors-section) .sponsors-track-container::after {
     width: 100px;
   }
 }
@@ -229,21 +229,21 @@
   .sponsors-section p {
     font-size: 14px;
   }
-  .sponsors-track-container {
+  :where(.sponsors-section) .sponsors-track-container {
     padding: 30px 0;
   }
-  .sponsors-track {
+  :where(.sponsors-section) .sponsors-track {
     gap: 40px;
     animation: scroll-sponsors 20s linear infinite;
   }
-  .sponsor-item {
+  :where(.sponsors-section) .sponsor-item {
     width: 140px;
     height: 90px;
     padding: 16px;
     border-radius: 12px;
   }
-  .sponsors-track-container::before,
-  .sponsors-track-container::after {
+  :where(.sponsors-section) .sponsors-track-container::before,
+  :where(.sponsors-section) .sponsors-track-container::after {
     width: 60px;
   }
 }

@@ -105,7 +105,7 @@ function AdminLogs() {
             </span>
           </div>
           <div className="stat-card">
-            <span className="stat-label">Farklı Entity</span>
+            <span className="stat-label">Farklı Kayıt Türü</span>
             <span className="stat-value">
               {Object.keys(stats.byEntity).length}
             </span>
@@ -155,11 +155,16 @@ function AdminLogs() {
                 border: "1px solid #e5e7eb",
               }}
             >
-              <option value="">Tüm Entity'ler</option>
+              <option value="">Tüm Kayıtlar</option>
               <option value="etkinlik">Etkinlik</option>
               <option value="takim">Takım</option>
               <option value="ekip">Ekip</option>
               <option value="sponsor">Sponsor</option>
+              <option value="galeri">Galeri</option>
+              <option value="proje">Proje</option>
+              <option value="duyuru">Duyuru</option>
+              <option value="basvuru">Başvuru</option>
+              <option value="dokuman">Doküman</option>
               <option value="system">Sistem</option>
             </select>
             <input
@@ -187,7 +192,7 @@ function AdminLogs() {
             <thead>
               <tr>
                 <th style={{ width: "80px" }}>İŞLEM</th>
-                <th style={{ width: "120px" }}>ENTITY</th>
+                <th style={{ width: "120px" }}>KAYIT</th>
                 <th style={{ width: "100px" }}>ID</th>
                 <th style={{ width: "120px" }}>KULLANICI</th>
                 <th style={{ width: "180px" }}>TARİH</th>

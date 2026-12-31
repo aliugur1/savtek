@@ -188,16 +188,11 @@ import Preloader from "./components/Preloader.jsx";
 import { useState, useEffect } from "react";
 
 function App() {
-  const [isPreloading, setIsPreloading] = useState(true);
+  // Açılış animasyonu her oturumda yalnızca bir kez gösterilir
+  const [isPreloading, setIsPreloading] = useState(() => !sessionStorage.getItem("hasPreloaded"));
 
-  // Check if it's the first time the user visits the site in this session
   useEffect(() => {
-    const hasPreloaded = sessionStorage.getItem("hasPreloaded");
-    if (hasPreloaded) {
-      setIsPreloading(false);
-    } else {
-      sessionStorage.setItem("hasPreloaded", "true");
-    }
+    sessionStorage.setItem("hasPreloaded", "true");
   }, []);
 
   return (

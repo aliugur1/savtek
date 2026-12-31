@@ -7,13 +7,13 @@
   min-height: 100vh;
 }
 
-.container {
+:where(.takimlar-page) .container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 40px;
 }
 
-.section-label {
+:where(.takimlar-page) .section-label {
   display: inline-block;
   color: #ff8c00;
   font-size: 12px;
@@ -26,24 +26,24 @@
 /* =========================
    HERO
 ========================== */
-.takimlar-hero {
+:where(.takimlar-page) .takimlar-hero {
   padding: 140px 40px 80px;
-  background: linear-gradient(135deg, #fafafa 0%, #ffffff 100%);
+  background: var(--surface-soft);
   text-align: center;
 }
 
-.takimlar-hero h1 {
+:where(.takimlar-page) .takimlar-hero h1 {
   font-size: 56px;
   font-weight: 800;
-  color: #111;
+  color: var(--heading);
   margin-bottom: 20px;
   letter-spacing: -1px;
 }
 
-.hero-subtitle {
+:where(.takimlar-page) .hero-subtitle {
   font-size: 18px;
   line-height: 1.7;
-  color: #666;
+  color: var(--text-soft);
   max-width: 700px;
   margin: 0 auto;
 }
@@ -51,12 +51,12 @@
 /* =========================
    TAKIMLAR GRİD
 ========================== */
-.teams-section {
+:where(.takimlar-page) .teams-section {
   padding: 100px 40px;
-  background: #fff;
+  background: var(--card-bg);
 }
 
-.teams-grid {
+:where(.takimlar-page) .teams-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 32px;
@@ -64,8 +64,8 @@
   margin: 0 auto;
 }
 
-.team-card {
-  background: #fff;
+:where(.takimlar-page) .team-card {
+  background: var(--card-bg);
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
@@ -77,33 +77,33 @@
   color: inherit;
 }
 
-.team-card:hover {
+:where(.takimlar-page) .team-card:hover {
   transform: translateY(-8px);
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.15);
 }
 
 /* TAKIM GÖRSELI */
-.team-image {
+:where(.takimlar-page) .team-image {
   position: relative;
   width: 100%;
   height: 240px;
   overflow: hidden;
-  background: linear-gradient(135deg, #e8e8e8, #f5f5f5);
+  background: var(--surface-muted);
 }
 
-.team-image img {
+:where(.takimlar-page) .team-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 0.3s ease;
 }
 
-.team-card:hover .team-image img {
+:where(.takimlar-page) .team-card:hover .team-image img {
   transform: scale(1.05);
 }
 
 /* BADGE */
-.team-badge {
+:where(.takimlar-page) .team-badge {
   position: absolute;
   top: 16px;
   right: 16px;
@@ -117,25 +117,25 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-.badge-active {
+:where(.takimlar-page) .badge-active {
   background: rgba(34, 197, 94, 0.95);
   color: #fff;
 }
 
-.badge-pending {
+:where(.takimlar-page) .badge-pending {
   background: rgba(255, 140, 0, 0.95);
   color: #fff;
 }
 
 /* TAKIM İÇERİK */
-.team-content {
+:where(.takimlar-page) .team-content {
   padding: 28px 24px;
   display: flex;
   flex-direction: column;
   flex: 1;
 }
 
-.team-area {
+:where(.takimlar-page) .team-area {
   font-size: 12px;
   font-weight: 600;
   color: #ff8c00;
@@ -145,23 +145,23 @@
   display: block;
 }
 
-.team-content h3 {
+:where(.takimlar-page) .team-content h3 {
   font-size: 22px;
   font-weight: 700;
-  color: #111;
+  color: var(--heading);
   margin-bottom: 12px;
   line-height: 1.3;
 }
 
-.team-content p {
+:where(.takimlar-page) .team-content p {
   font-size: 15px;
   line-height: 1.6;
-  color: #666;
+  color: var(--text-soft);
   margin-bottom: 20px;
   flex: 1;
 }
 
-.team-link {
+:where(.takimlar-page) .team-link {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -173,7 +173,7 @@
   margin-top: auto;
 }
 
-.team-link:hover {
+:where(.takimlar-page) .team-link:hover {
   gap: 12px;
   color: #ff6600;
 }
@@ -182,68 +182,68 @@
 ========================== */
 
 @media (max-width: 900px) {
-  .container {
+  :where(.takimlar-page) .container {
     padding: 0 20px;
   }
 
   /* HERO */
-  .takimlar-hero {
+  :where(.takimlar-page) .takimlar-hero {
     padding: 100px 20px 60px;
   }
 
-  .takimlar-hero h1 {
+  :where(.takimlar-page) .takimlar-hero h1 {
     font-size: 36px;
   }
 
-  .hero-subtitle {
+  :where(.takimlar-page) .hero-subtitle {
     font-size: 16px;
   }
 
   /* TAKIMLAR GRİD */
-  .teams-section {
+  :where(.takimlar-page) .teams-section {
     padding: 60px 20px;
   }
 
-  .teams-grid {
+  :where(.takimlar-page) .teams-grid {
     grid-template-columns: 1fr;
     gap: 24px;
   }
 
-  .team-image {
+  :where(.takimlar-page) .team-image {
     height: 200px;
   }
 
-  .team-badge {
+  :where(.takimlar-page) .team-badge {
     top: 12px;
     right: 12px;
     padding: 6px 14px;
     font-size: 11px;
   }
 
-  .team-content {
+  :where(.takimlar-page) .team-content {
     padding: 24px 20px;
   }
 
-  .team-area {
+  :where(.takimlar-page) .team-area {
     font-size: 11px;
   }
 
-  .team-content h3 {
+  :where(.takimlar-page) .team-content h3 {
     font-size: 20px;
   }
 
-  .team-content p {
+  :where(.takimlar-page) .team-content p {
     font-size: 14px;
   }
 
-  .team-link {
+  :where(.takimlar-page) .team-link {
     font-size: 14px;
   }
 }
 
 /* TABLET (768px - 900px) */
 @media (min-width: 768px) and (max-width: 900px) {
-  .teams-grid {
+  :where(.takimlar-page) .teams-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 28px;
   }

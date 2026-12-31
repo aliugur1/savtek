@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { getSponsors, softDeleteSponsor } from "../lib/dataService";
+import { matches } from "../utils/text";
+import { createLog } from "../utils/adminLogger";
 import "../styles/admin.css";
 
 function AdminSponsorlar() {
@@ -14,13 +16,14 @@ function AdminSponsorlar() {
   const handleDelete = async (id) => {
     if (window.confirm("Bu sponsoru silmek istediğinizden emin misiniz?")) {
       await softDeleteSponsor(id);
+      createLog("delete", "sponsor", id);
       refresh();
     }
   };
 
   // Filter
   const filteredSponsorlar = sponsorlar.filter((s) =>
-    s.name.toLowerCase().includes(searchTerm.toLowerCase())
+    matches(searchTerm, s.name)
   );
 
   return (

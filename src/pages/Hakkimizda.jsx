@@ -44,7 +44,7 @@ function Hakkimizda() {
 
               {/* SAĞ - GÖRSEL */}
               <div className="hero-visual">
-                <img src="/hero-anka.png" alt="SAVTEK" className="hero-image" />
+                <img src="/hero-anka.webp" alt="SAVTEK" className="hero-image" />
               </div>
             </div>
           </div>
@@ -234,13 +234,6 @@ function Hakkimizda() {
                 <p>
                   Etkinlik, sosyal medya ve organizasyonda destek veren ekip
                 </p>
-              </div>
-            </div>
-
-            <div className="ekip-photo-placeholder">
-              <div className="photo-overlay">
-                <p>📸 Ekip Fotoğrafı</p>
-                <span>Toplu ekip fotoğrafı buraya eklenecek</span>
               </div>
             </div>
 

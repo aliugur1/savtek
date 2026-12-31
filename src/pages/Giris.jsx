@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/useAuth";
+import SEOMeta from "../components/SEOMeta";
 import "../styles/giris.css";
 
 function Giris() {
@@ -12,7 +13,6 @@ function Giris() {
     signOut,
     hasSupabaseEnv,
     demoRole,
-    clearDemoSession,
   } = useAuth();
 
   const [username, setUsername] = useState("");
@@ -25,35 +25,9 @@ function Giris() {
     setError("");
     setSubmitting(true);
 
-    if (username.trim() === "admin" && password === "admin123") {
-      localStorage.setItem("isAdmin", "true");
-      localStorage.setItem("adminToken", "demo-token-" + Date.now());
-      setSubmitting(false);
-      navigate("/admin");
-      return;
-    }
-
-    if (username.trim() === "kaptan" && password === "kaptan123") {
-      try {
-        localStorage.setItem("savtek-demo-role", "captain");
-        window.dispatchEvent(new Event("savtek-auth"));
-      } catch {
-        // ignore
-      }
-      setSubmitting(false);
-      navigate("/panel");
-      return;
-    }
-
-    if (!hasSupabaseEnv) {
-      setError("Supabase yapılandırması eksik.");
-      setSubmitting(false);
-      return;
-    }
-
     try {
       const identifier = username.trim();
-      const email = identifier.includes("@") ? identifier : `${identifier}@savtek.local`;
+      const email = !hasSupabaseEnv || identifier.includes("@") ? identifier : `${identifier}@savtek.local`;
       const { error: authError } = await signInWithPassword(email, password);
       if (authError) {
         setError("Giriş başarısız. Kullanıcı adı/şifre kontrol edin.");
@@ -74,7 +48,6 @@ function Giris() {
     setSubmitting(true);
 
     try {
-      clearDemoSession();
       await signOut();
       setSubmitting(false);
       navigate("/");
@@ -88,6 +61,7 @@ function Giris() {
 
   return (
     <main className="giris-page">
+      <SEOMeta title="Giriş | SAVTEK" description="SAVTEK takım paneli girişi." />
       <div className="giris-backdrop" aria-hidden="true" />
 
       <div className="giris-card" role="region" aria-label="Panel girişi">
@@ -102,9 +76,9 @@ function Giris() {
         </div>
 
         {!hasSupabaseEnv && (
-          <div className="giris-warning" role="alert">
-            Supabase yapılandırması eksik. `.env` içine
-            `VITE_SUPABASE_URL` ve `VITE_SUPABASE_ANON_KEY` ekleyin.
+          <div className="giris-warning" role="status">
+            Demo modu: veriler yalnızca bu tarayıcıda saklanır. Takım paneli için
+            <strong> kaptan / kaptan123</strong> kullanabilirsin.
           </div>
         )}
 

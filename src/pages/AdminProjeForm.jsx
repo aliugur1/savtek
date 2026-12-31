@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { getProjectById, saveProject } from "../lib/dataService";
+import { slugify } from "../utils/text";
+import { createLog } from "../utils/adminLogger";
 import "../styles/admin.css";
 
 const CATEGORIES = ["Hava Araçları", "Roket", "Otonom Sistemler", "Robotik", "Yazılım", "Elektronik", "Diğer"];
@@ -33,10 +35,6 @@ function AdminProjeForm() {
     });
   }, [id, isEdit]);
 
-  const slugify = (s) => s.toLowerCase()
-    .replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ş/g,"s").replace(/ı/g,"i").replace(/ö/g,"o").replace(/ç/g,"c")
-    .replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
-
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
     setForm(prev => {
@@ -61,7 +59,8 @@ function AdminProjeForm() {
         links: { github: form.github || null, demo: form.demo || null },
         year: form.year, featured: form.featured, order: form.order,
       };
-      await saveProject(isEdit ? { ...payload, id } : payload);
+      const saved = await saveProject(isEdit ? { ...payload, id } : payload);
+      createLog(isEdit ? "update" : "create", "proje", saved?.id ?? id, { name: form.title });
       navigate("/admin/projeler");
     } catch (err) {
       setError("Kaydetme hatası: " + err.message);

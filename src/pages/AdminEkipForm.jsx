@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { getEkipById, saveEkipMember } from "../lib/dataService";
+import { createLog } from "../utils/adminLogger";
 import "../styles/admin.css";
 
 function AdminEkipForm() {
@@ -37,7 +38,8 @@ function AdminEkipForm() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    await saveEkipMember(formData);
+    const saved = await saveEkipMember(formData);
+    createLog(isEdit ? "update" : "create", "ekip", saved?.id ?? id, { name: formData.name });
     navigate("/admin/ekip");
   };
 

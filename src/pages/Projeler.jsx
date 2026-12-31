@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { getProjects } from "../lib/dataService";
+import SEOMeta from "../components/SEOMeta";
 import "../styles/projeler.css";
 
 function Projeler() {
@@ -17,6 +18,7 @@ function Projeler() {
 
   return (
     <main className="projeler-page">
+      <SEOMeta title="Projeler | SAVTEK" description="SAVTEK takımlarının yarışma projeleri ve AR-GE çalışmaları." />
       <div className="projeler-header">
         <h1>Projeler</h1>
         <p>SAVTEK takımlarının geliştirdiği yarışma projeleri ve AR-GE çalışmaları.</p>

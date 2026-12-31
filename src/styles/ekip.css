@@ -7,13 +7,13 @@
   min-height: 100vh;
 }
 
-.container {
+:where(.ekip-page) .container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 40px;
 }
 
-.section-label {
+:where(.ekip-page) .section-label {
   display: inline-block;
   color: #ff8c00;
   font-size: 12px;
@@ -26,24 +26,24 @@
 /* =========================
    HERO
 ========================== */
-.ekip-hero {
+:where(.ekip-page) .ekip-hero {
   padding: 140px 40px 80px;
-  background: linear-gradient(135deg, #fafafa 0%, #ffffff 100%);
+  background: var(--surface-soft);
   text-align: center;
 }
 
-.ekip-hero h1 {
+:where(.ekip-page) .ekip-hero h1 {
   font-size: 56px;
   font-weight: 800;
-  color: #111;
+  color: var(--heading);
   margin-bottom: 20px;
   letter-spacing: -1px;
 }
 
-.hero-subtitle {
+:where(.ekip-page) .hero-subtitle {
   font-size: 18px;
   line-height: 1.7;
-  color: #666;
+  color: var(--text-soft);
   max-width: 700px;
   margin: 0 auto;
 }
@@ -51,12 +51,12 @@
 /* =========================
    BAŞKANLIK
 ========================== */
-.baskanlik {
+:where(.ekip-page) .baskanlik {
   padding: 100px 40px;
-  background: #fff;
+  background: var(--card-bg);
 }
 
-.baskanlik-grid {
+:where(.ekip-page) .baskanlik-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 60px;
@@ -64,35 +64,35 @@
   margin: 0 auto;
 }
 
-.leader-card {
-  background: #fff;
+:where(.ekip-page) .leader-card {
+  background: var(--card-bg);
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
   transition: all 0.3s ease;
 }
 
-.leader-card:hover {
+:where(.ekip-page) .leader-card:hover {
   transform: translateY(-8px);
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
 }
 
-.leader-image {
+:where(.ekip-page) .leader-image {
   position: relative;
   width: 100%;
   height: 400px;
   overflow: hidden;
-  background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+  background: var(--surface-muted);
 }
 
-.leader-image img {
+:where(.ekip-page) .leader-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
 /* SOSYAL MEDYA (HOVER) */
-.leader-socials {
+:where(.ekip-page) .leader-socials {
   position: absolute;
   bottom: 20px;
   left: 50%;
@@ -104,11 +104,11 @@
   z-index: 2;
 }
 
-.leader-card:hover .leader-socials {
+:where(.ekip-page) .leader-card:hover .leader-socials {
   opacity: 1;
 }
 
-.leader-socials a {
+:where(.ekip-page) .leader-socials a {
   width: 44px;
   height: 44px;
   background: transparent;
@@ -122,96 +122,96 @@
   transition: all 0.3s ease;
 }
 
-.leader-socials a:hover {
-  background: #fff;
+:where(.ekip-page) .leader-socials a:hover {
+  background: var(--card-bg);
   color: #ff8c00;
   transform: scale(1.1);
 }
 
-.leader-socials svg {
+:where(.ekip-page) .leader-socials svg {
   width: 20px;
   height: 20px;
   fill: currentColor;
 }
 
-.leader-info {
+:where(.ekip-page) .leader-info {
   padding: 32px 28px;
   text-align: center;
 }
 
-.leader-info h3 {
+:where(.ekip-page) .leader-info h3 {
   font-size: 24px;
   font-weight: 700;
-  color: #111;
+  color: var(--heading);
   margin-bottom: 8px;
 }
 
-.leader-role {
+:where(.ekip-page) .leader-role {
   font-size: 16px;
   font-weight: 600;
   color: #ff8c00;
   margin-bottom: 8px;
 }
 
-.leader-department {
+:where(.ekip-page) .leader-department {
   font-size: 14px;
-  color: #888;
+  color: var(--text-soft);
   font-style: italic;
 }
 
 /* =========================
    KOORDİNATÖRLÜKLER
 ========================== */
-.koordinatorlukler {
+:where(.ekip-page) .koordinatorlukler {
   padding: 80px 40px;
-  background: #fafafa;
+  background: var(--surface-soft);
 }
 
-.koordinatorluk-section {
+:where(.ekip-page) .koordinatorluk-section {
   margin-bottom: 80px;
 }
 
-.koordinatorluk-section:last-child {
+:where(.ekip-page) .koordinatorluk-section:last-child {
   margin-bottom: 0;
 }
 
-.koordinatorluk-title {
+:where(.ekip-page) .koordinatorluk-title {
   font-size: 26px;
   font-weight: 600;
-  color: #111;
+  color: var(--heading);
   margin-bottom: 32px;
   padding-bottom: 12px;
   border-bottom: 2px solid rgba(255, 140, 0, 0.2);
 }
 
-.koordinator-grid {
+:where(.ekip-page) .koordinator-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 250px));
   gap: 32px;
   justify-content: center;
 }
 
-.koordinator-card {
-  background: #fff;
+:where(.ekip-page) .koordinator-card {
+  background: var(--card-bg);
   border-radius: 16px;
   padding: 0;
   text-align: center;
   transition: all 0.3s ease;
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--line);
   overflow: hidden;
 }
 
-.koordinator-card:hover {
+:where(.ekip-page) .koordinator-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
   border-color: #ff8c00;
 }
 
-.koordinator-image-placeholder {
+:where(.ekip-page) .koordinator-image-placeholder {
   width: 100%;
   height: 350px;
   margin: 0;
-  background: #f5f5f5;
+  background: var(--surface-muted);
   border-radius: 0;
   display: flex;
   align-items: center;
@@ -221,7 +221,7 @@
   padding: 0;
 }
 
-.koordinator-image-placeholder img {
+:where(.ekip-page) .koordinator-image-placeholder img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -229,12 +229,12 @@
   transition: transform 0.3s ease;
 }
 
-.koordinator-card:hover .koordinator-image-placeholder img {
+:where(.ekip-page) .koordinator-card:hover .koordinator-image-placeholder img {
   transform: scale(1.05);
 }
 
 /* KOORDİNATÖR SOSYAL MEDYA (HOVER) */
-.koordinator-socials {
+:where(.ekip-page) .koordinator-socials {
   position: absolute;
   bottom: 16px;
   left: 50%;
@@ -246,11 +246,11 @@
   z-index: 2;
 }
 
-.koordinator-card:hover .koordinator-socials {
+:where(.ekip-page) .koordinator-card:hover .koordinator-socials {
   opacity: 1;
 }
 
-.koordinator-socials a {
+:where(.ekip-page) .koordinator-socials a {
   width: 36px;
   height: 36px;
   background: transparent;
@@ -264,36 +264,36 @@
   transition: all 0.3s ease;
 }
 
-.koordinator-socials a:hover {
-  background: #fff;
+:where(.ekip-page) .koordinator-socials a:hover {
+  background: var(--card-bg);
   color: #ff8c00;
   transform: scale(1.1);
 }
 
-.koordinator-socials svg {
+:where(.ekip-page) .koordinator-socials svg {
   width: 16px;
   height: 16px;
   fill: currentColor;
 }
 
-.koordinator-card h3 {
+:where(.ekip-page) .koordinator-card h3 {
   padding: 20px 16px;
   font-size: 16px;
   font-weight: 600;
-  color: #111;
+  color: var(--heading);
   margin: 0;
 }
 
 /* =========================
    ALT YÖNETİM NOTE
 ========================== */
-.alt-yonetim-note {
+:where(.ekip-page) .alt-yonetim-note {
   padding: 60px 40px;
   background: linear-gradient(135deg, #111 0%, #1a1a1a 100%);
   text-align: center;
 }
 
-.alt-yonetim-note p {
+:where(.ekip-page) .alt-yonetim-note p {
   font-size: 18px;
   line-height: 1.7;
   color: rgba(255, 255, 255, 0.85);
@@ -301,7 +301,7 @@
   margin: 0 auto;
 }
 
-.alt-yonetim-note strong {
+:where(.ekip-page) .alt-yonetim-note strong {
   color: #ff8c00;
   font-weight: 600;
 }
@@ -310,104 +310,104 @@
 ========================== */
 
 @media (max-width: 900px) {
-  .container {
+  :where(.ekip-page) .container {
     padding: 0 20px;
   }
 
   /* HERO */
-  .ekip-hero {
+  :where(.ekip-page) .ekip-hero {
     padding: 100px 20px 60px;
   }
 
-  .ekip-hero h1 {
+  :where(.ekip-page) .ekip-hero h1 {
     font-size: 36px;
   }
 
-  .hero-subtitle {
+  :where(.ekip-page) .hero-subtitle {
     font-size: 16px;
   }
 
   /* BAŞKANLIK */
-  .baskanlik {
+  :where(.ekip-page) .baskanlik {
     padding: 60px 20px;
   }
 
-  .baskanlik-grid {
+  :where(.ekip-page) .baskanlik-grid {
     grid-template-columns: 1fr;
     gap: 40px;
   }
 
-  .leader-image {
+  :where(.ekip-page) .leader-image {
     height: 320px;
   }
 
-  .leader-info {
+  :where(.ekip-page) .leader-info {
     padding: 24px 20px;
   }
 
-  .leader-info h3 {
+  :where(.ekip-page) .leader-info h3 {
     font-size: 20px;
   }
 
-  .leader-role {
+  :where(.ekip-page) .leader-role {
     font-size: 15px;
   }
 
-  .leader-department {
+  :where(.ekip-page) .leader-department {
     font-size: 13px;
   }
 
   /* SOSYAL MEDYA - MOBİLDE TURUNCU */
-  .leader-socials {
+  :where(.ekip-page) .leader-socials {
     opacity: 1 !important;
   }
 
-  .leader-socials a {
+  :where(.ekip-page) .leader-socials a {
     background: #ff8c00;
     border: none;
     color: #fff;
   }
 
-  .leader-socials a:hover {
+  :where(.ekip-page) .leader-socials a:hover {
     background: #ff6600;
   }
 
   /* KOORDİNATÖRLÜKLER */
-  .koordinatorlukler {
+  :where(.ekip-page) .koordinatorlukler {
     padding: 60px 20px;
   }
 
-  .koordinatorluk-section {
+  :where(.ekip-page) .koordinatorluk-section {
     margin-bottom: 60px;
   }
 
-  .koordinatorluk-title {
+  :where(.ekip-page) .koordinatorluk-title {
     font-size: 22px;
     margin-bottom: 24px;
   }
 
-  .koordinator-grid {
+  :where(.ekip-page) .koordinator-grid {
     grid-template-columns: repeat(auto-fit, minmax(180px, 180px));
     gap: 24px;
   }
 
-  .koordinator-card {
+  :where(.ekip-page) .koordinator-card {
     padding: 0;
   }
 
-  .koordinator-image-placeholder {
+  :where(.ekip-page) .koordinator-image-placeholder {
     height: 240px;
   }
 
   /* KOORDİNATÖR SOSYAL - MOBİLDE TURUNCU */
-  .koordinator-socials {
+  :where(.ekip-page) .koordinator-socials {
     opacity: 1 !important;
     bottom: 16px;
     left: 50%;
     transform: translateX(-50%);
   }
 
-  .koordinator-socials a {
+  :where(.ekip-page) .koordinator-socials a {
     width: 32px;
     height: 32px;
     background: #ff8c00;
@@ -415,33 +415,33 @@
     color: #fff;
   }
 
-  .koordinator-socials a:hover {
+  :where(.ekip-page) .koordinator-socials a:hover {
     background: #ff6600;
   }
 
-  .koordinator-socials svg {
+  :where(.ekip-page) .koordinator-socials svg {
     width: 14px;
     height: 14px;
   }
 
-  .koordinator-card h3 {
+  :where(.ekip-page) .koordinator-card h3 {
     font-size: 15px;
     padding: 16px 12px;
   }
 
   /* ALT YÖNETİM NOTE */
-  .alt-yonetim-note {
+  :where(.ekip-page) .alt-yonetim-note {
     padding: 40px 20px;
   }
 
-  .alt-yonetim-note p {
+  :where(.ekip-page) .alt-yonetim-note p {
     font-size: 16px;
   }
 }
 
 /* TABLET (768px - 900px) */
 @media (min-width: 768px) and (max-width: 900px) {
-  .koordinator-grid {
+  :where(.ekip-page) .koordinator-grid {
     grid-template-columns: repeat(auto-fit, minmax(200px, 200px));
   }
 }

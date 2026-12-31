@@ -1,23 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
+import { getDocuments } from "../lib/dataService";
+import SEOMeta from "../components/SEOMeta";
 import "../styles/panel.css";
 
 function Panel() {
   const [documents, setDocuments] = useState([]);
 
-  useEffect(() => {
-    const read = () => {
-      try {
-        const raw = localStorage.getItem("dokumanlar");
-        setDocuments(raw ? JSON.parse(raw) : []);
-      } catch {
-        setDocuments([]);
-      }
-    };
-
-    read();
-    window.addEventListener("storage", read);
-    return () => window.removeEventListener("storage", read);
-  }, []);
+  useEffect(() => { getDocuments().then(setDocuments); }, []);
 
   const docCount = documents?.length || 0;
 
@@ -39,6 +28,7 @@ function Panel() {
 
   return (
     <main className="container panel-page">
+      <SEOMeta title="Belgeler | SAVTEK" description="SAVTEK takım belgeleri." />
       <div className="panel-header">
         <div>
           <h1 className="panel-title">Belgeler</h1>

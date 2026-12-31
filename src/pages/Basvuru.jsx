@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { saveApplication } from "../lib/dataService";
+import SEOMeta from "../components/SEOMeta";
 import "../styles/basvuru.css";
 
 const TEAMS = ["İHA / Drone", "Roket", "Otonom Araç", "Yazılım", "Elektronik", "Yönetim & Medya", "Henüz karar vermedim"];
@@ -32,6 +33,7 @@ function Basvuru() {
   if (success) {
     return (
       <main className="basvuru-page">
+        <SEOMeta title="Başvuru | SAVTEK" description="SAVTEK takımlarına katılmak için başvuru formu." />
         <div className="basvuru-form-wrapper">
           <motion.div className="basvuru-success" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}>
             <h2>✓ Başvurun Alındı!</h2>
@@ -44,6 +46,7 @@ function Basvuru() {
 
   return (
     <main className="basvuru-page">
+      <SEOMeta title="Başvuru | SAVTEK" description="SAVTEK takımlarına katılmak için başvuru formu." />
       <div className="basvuru-hero">
         <h1>Bize Katıl</h1>
         <p>SAVTEK bünyesinde yer almak ve takımlarımızda görev almak için aşağıdaki formu doldur. Seni tanımak isteriz!</p>

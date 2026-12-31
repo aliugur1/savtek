@@ -1,6 +1,6 @@
 .announcement-stack {
   position: sticky;
-  top: 70px;
+  top: var(--navbar-height);
   z-index: 900;
   width: 100%;
 }

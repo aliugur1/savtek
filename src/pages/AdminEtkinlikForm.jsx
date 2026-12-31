@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { getEventById, saveEvent } from "../lib/dataService";
 import { createLog } from "../utils/adminLogger";
+import { slugify } from "../utils/text";
+import { toDateInput } from "../utils/date";
 import "../styles/admin.css";
 
 function AdminEtkinlikForm() {
@@ -46,19 +48,6 @@ function AdminEtkinlikForm() {
     });
   }, [id, isEdit]);
 
-  // Generate slug from title
-  const generateSlug = (title) => {
-    return title
-      .toLowerCase()
-      .replace(/ğ/g, "g")
-      .replace(/ü/g, "u")
-      .replace(/ş/g, "s")
-      .replace(/ı/g, "i")
-      .replace(/ö/g, "o")
-      .replace(/ç/g, "c")
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "");
-  };
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -71,7 +60,7 @@ function AdminEtkinlikForm() {
     if (name === "title" && !isEdit) {
       setFormData((prev) => ({
         ...prev,
-        slug: generateSlug(value),
+        slug: slugify(value),
       }));
     }
   };
@@ -213,13 +202,12 @@ function AdminEtkinlikForm() {
             <div className="form-group">
               <label htmlFor="date">Tarih *</label>
               <input
-                type="text"
+                type="date"
                 id="date"
                 name="date"
-                value={formData.date || ""}
+                value={toDateInput(formData.date)}
                 onChange={handleChange}
                 required
-                placeholder="13 Aralık 2025"
               />
             </div>
 

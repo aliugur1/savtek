@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { getAnnouncements, softDeleteAnnouncement, saveAnnouncement } from "../lib/dataService";
+import { createLog } from "../utils/adminLogger";
 import "../styles/admin.css";
 
 const TYPE_LABELS = { info: "Bilgi", warning: "Uyarı", success: "Haber", error: "Önemli" };
@@ -15,6 +16,7 @@ function AdminDuyurular() {
   const handleDelete = async (id) => {
     if (window.confirm("Bu duyuruyu silmek istediğinizden emin misiniz?")) {
       await softDeleteAnnouncement(id);
+      createLog("delete", "duyuru", id);
       refresh();
     }
   };

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { getAnnouncements } from "../lib/dataService";
+import SEOMeta from "../components/SEOMeta";
 import "../styles/duyurular.css";
 
 const TYPE_LABELS = { info: "Bilgi", warning: "Uyarı", success: "Haber", error: "Önemli" };
@@ -19,6 +20,7 @@ function Duyurular() {
 
   return (
     <main className="duyurular-page">
+      <SEOMeta title="Duyurular | SAVTEK" description="SAVTEK'ten güncel haberler ve duyurular." />
       <div className="duyurular-header">
         <h1>Duyurular</h1>
         <p>SAVTEK'ten güncel haberler ve duyurular.</p>

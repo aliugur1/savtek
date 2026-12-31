@@ -30,7 +30,7 @@ function Login() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
-  const { signInWithPassword } = useAuth();
+  const { signInWithPassword, hasSupabaseEnv } = useAuth();
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -115,7 +115,10 @@ function Login() {
         </form>
 
         <div className="login-footer">
-          <p>© 2025 SAVTEK - Tüm hakları saklıdır</p>
+          {!hasSupabaseEnv && !import.meta.env.VITE_ADMIN_PASSWORD && (
+            <p>Demo modu: herhangi bir e-posta ve <strong>admin123</strong></p>
+          )}
+          <p>© {new Date().getFullYear()} SAVTEK - Tüm hakları saklıdır</p>
         </div>
       </div>
     </div>

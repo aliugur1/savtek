@@ -2,6 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import { useCallback, useEffect, useState } from "react";
 import SEOMeta from "../components/SEOMeta";
 import { getEventBySlug } from "../lib/dataService";
+import { formatEventDate } from "../utils/date";
 import "../styles/etkinlik-detay.css";
 import { avatar } from "../lib/avatar";
 
@@ -152,7 +153,7 @@ function EtkinlikDetay() {
                 <span className="info-icon">📅</span>
                 <div>
                   <h3>Tarih & Saat</h3>
-                  <p>{etkinlik.date}</p>
+                  <p>{formatEventDate(etkinlik.date)}</p>
                   {etkinlik.time && (
                     <p className="highlight">{etkinlik.time}</p>
                   )}

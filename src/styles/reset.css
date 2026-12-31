@@ -27,3 +27,17 @@ ul,
 ol {
   list-style: none;
 }
+
+/* Ortak sayfa genişliği. Sayfa stilleri kendi kökleri altında ezebilir. */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 0 20px;
+  }
+}

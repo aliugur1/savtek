@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { getGalleryById, saveGalleryItem } from "../lib/dataService";
+import { createLog } from "../utils/adminLogger";
 import "../styles/admin.css";
 
 const CATEGORIES = ["Yarışma", "Atölye", "Etkinlik", "Eğitim", "Toplantı", "Diğer"];
@@ -44,7 +45,8 @@ function AdminGaleriForm() {
     setSaving(true);
     setError("");
     try {
-      await saveGalleryItem(isEdit ? { ...formData, id } : formData);
+      const saved = await saveGalleryItem(isEdit ? { ...formData, id } : formData);
+      createLog(isEdit ? "update" : "create", "galeri", saved?.id ?? id, { name: formData.title });
       navigate("/admin/galeri");
     } catch (err) {
       setError("Kaydetme sırasında hata oluştu: " + err.message);

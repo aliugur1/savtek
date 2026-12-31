@@ -5,6 +5,9 @@ import Sponsors from "../components/Sponsors";
 import { getTeams, getEvents, getEkip } from "../lib/dataService";
 import "../styles/anasayfa.css";
 import { avatar } from "../lib/avatar";
+import SEOMeta from "../components/SEOMeta";
+import { byOrder } from "../utils/text";
+import { formatEventDate, isUpcoming, sortEvents } from "../utils/date";
 
 function Anasayfa() {
   const formRef = useRef();
@@ -17,17 +20,15 @@ function Anasayfa() {
   useEffect(() => {
     getTeams().then(teams => {
       setFeaturedTeams(
-        teams.filter(t => t.featured).sort((a, b) => (a.order || 999) - (b.order || 999))
+        teams.filter(t => t.featured).sort(byOrder)
       );
     });
     getEvents().then(events => {
-      setRecentEvents(
-        [...events].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 3)
-      );
+      setRecentEvents(sortEvents(events).slice(0, 3));
     });
     getEkip().then(ekip => {
       setYonetimEkibi(
-        ekip.filter(u => u.category === "Yönetim").sort((a, b) => (a.order || 999) - (b.order || 999))
+        ekip.filter(u => u.category === "Yönetim").sort(byOrder)
       );
     });
   }, []);
@@ -93,6 +94,7 @@ function Anasayfa() {
 
   return (
     <main className="home">
+      <SEOMeta />
       {/* ========================================
           HERO SECTION - GÖRSEL
       ======================================== */}
@@ -364,7 +366,7 @@ function Anasayfa() {
         <div className="container">
           <div className="section-header">
             <span className="section-label">ETKİNLİKLER</span>
-            <h2>Yaklaşan Etkinliklerimiz</h2>
+            <h2>{recentEvents.length === 0 || recentEvents.some(isUpcoming) ? "Yaklaşan Etkinliklerimiz" : "Son Etkinliklerimiz"}</h2>
             <p>
               Workshop'lar, seminerler ve teknik gezilerimiz hakkında güncel
               bilgiler.
@@ -379,14 +381,10 @@ function Anasayfa() {
                     {event.category || "Etkinlik"}
                   </span>
                   <h3>{event.title}</h3>
-                  <p>{event.description || event.shortDescription}</p>
+                  <p>{event.excerpt || event.description}</p>
                   <span className="etkinlik-date">
                     📅{" "}
-                    {new Date(event.date).toLocaleDateString("tr-TR", {
-                      day: "numeric",
-                      month: "long",
-                      year: "numeric",
-                    })}
+                    {formatEventDate(event.date)}
                   </span>
                   <Link
                     to={`/etkinlikler/${event.slug}`}

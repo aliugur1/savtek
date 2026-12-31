@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
+import { deleteDocument, getDocuments, saveDocument } from "../lib/dataService";
+import { createLog } from "../utils/adminLogger";
 import "../styles/admin.css";
 
 function AdminDokumanlar() {
@@ -6,23 +8,10 @@ function AdminDokumanlar() {
   const [draft, setDraft] = useState({ title: "", year: String(new Date().getFullYear()) });
   const [file, setFile] = useState(null);
   const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
 
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem("dokumanlar");
-      if (raw) setDocuments(JSON.parse(raw));
-    } catch {
-      setDocuments([]);
-    }
-  }, []);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem("dokumanlar", JSON.stringify(documents));
-    } catch {
-      // ignore
-    }
-  }, [documents]);
+  const refresh = () => getDocuments().then(setDocuments);
+  useEffect(() => { refresh(); }, []);
 
   const docsByYear = useMemo(() => {
     const map = new Map();
@@ -42,6 +31,7 @@ function AdminDokumanlar() {
 
   const submit = async (e) => {
     e.preventDefault();
+    const form = e.currentTarget;
     setError("");
 
     if (!draft.title.trim()) {
@@ -64,39 +54,27 @@ function AdminDokumanlar() {
       return;
     }
 
-    const readAsDataUrl = (f) =>
-      new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(String(reader.result || ""));
-        reader.onerror = () => reject(new Error("read_failed"));
-        reader.readAsDataURL(f);
-      });
-
+    setSaving(true);
     try {
-      const dataUrl = await readAsDataUrl(file);
-      const newDoc = {
-        id: "d-" + Date.now() + "-" + Math.random().toString(16).slice(2),
-        title: draft.title.trim(),
-        year: String(draft.year || new Date().getFullYear()),
-        fileName: file.name,
-        mime: file.type,
-        size: file.size,
-        dataUrl,
-        createdAt: new Date().toISOString(),
-      };
-
-      setDocuments((prev) => [newDoc, ...(prev || [])]);
+      const title = draft.title.trim();
+      const id = await saveDocument({ title, year: String(draft.year), file });
+      createLog("create", "dokuman", id, { name: title });
       setDraft({ title: "", year: String(new Date().getFullYear()) });
       setFile(null);
-      e.target?.reset?.();
-    } catch {
-      setError("Dosya okunamadı.");
+      form.reset();
+      await refresh();
+    } catch (err) {
+      setError("Yüklenemedi: " + err.message);
+    } finally {
+      setSaving(false);
     }
   };
 
-  const remove = (id) => {
+  const remove = async (doc) => {
     if (!window.confirm("Dokümanı silmek istiyor musunuz?")) return;
-    setDocuments((prev) => (prev || []).filter((d) => d.id !== id));
+    await deleteDocument(doc);
+    createLog("delete", "dokuman", doc.id, { name: doc.title });
+    refresh();
   };
 
   return (
@@ -148,8 +126,8 @@ function AdminDokumanlar() {
 
           {error && <div className="error-message">{error}</div>}
 
-          <button type="submit" className="btn-primary">
-            Yükle
+          <button type="submit" className="btn-primary" disabled={saving}>
+            {saving ? "Yükleniyor..." : "Yükle"}
           </button>
         </form>
       </div>
@@ -191,7 +169,7 @@ function AdminDokumanlar() {
                           <a className="btn-secondary" href={d.dataUrl} download={d.fileName || "dokuman.pdf"}>
                             İndir
                           </a>
-                          <button className="btn-secondary" onClick={() => remove(d.id)} type="button" style={{ background: "#ef4444", color: "#fff" }}>
+                          <button className="btn-secondary" onClick={() => remove(d)} type="button" style={{ background: "#ef4444", color: "#fff" }}>
                             Sil
                           </button>
                         </td>

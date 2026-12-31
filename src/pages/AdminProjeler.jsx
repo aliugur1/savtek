@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { getProjects, softDeleteProject, saveProject } from "../lib/dataService";
+import { matches } from "../utils/text";
+import { createLog } from "../utils/adminLogger";
 import "../styles/admin.css";
 
 function AdminProjeler() {
@@ -13,6 +15,7 @@ function AdminProjeler() {
   const handleDelete = async (id) => {
     if (window.confirm("Bu projeyi silmek istediğinizden emin misiniz?")) {
       await softDeleteProject(id);
+      createLog("delete", "proje", id);
       refresh();
     }
   };
@@ -23,8 +26,7 @@ function AdminProjeler() {
   };
 
   const filtered = projects.filter(p =>
-    p.title?.toLowerCase().includes(search.toLowerCase()) ||
-    p.team?.toLowerCase().includes(search.toLowerCase())
+    matches(search, p.title, p.team)
   );
 
   return (

@@ -4,6 +4,7 @@ import SEOMeta from "../components/SEOMeta";
 import { getEkip, getSettings } from "../lib/dataService";
 import "../styles/ekip.css";
 import { avatar } from "../lib/avatar";
+import { byOrder } from "../utils/text";
 
 function Ekip() {
   const [ekipUyeleri, setEkipUyeleri] = useState([]);
@@ -17,11 +18,11 @@ function Ekip() {
   // Filter by category
   const yonetim = ekipUyeleri
     .filter((u) => u.category === "Yönetim")
-    .sort((a, b) => (a.order || 999) - (b.order || 999));
+    .sort(byOrder);
 
   const koordinatorler = ekipUyeleri
     .filter((u) => u.category === "Koordinatörlük")
-    .sort((a, b) => (a.order || 999) - (b.order || 999));
+    .sort(byOrder);
 
   // Group coordinators by coordination title
   const koordinatorlukGroups = koordinatorler.reduce((acc, member) => {

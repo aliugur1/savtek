@@ -1,14 +1,31 @@
 /* NAVBAR - DESKTOP & MOBILE STYLES */
-:root {
-  --navbar-height: 85px;
-  --navbar-bg: #ffffff;
+.navbar {
+  --navbar-bg: var(--bg-main);
   --navbar-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
   --primary-color: #ff9800;
   --primary-hover: #f57c00;
-  --text-color: #222;
+  --text-color: var(--heading);
   --text-hover: #ff9800;
-  --border-color: rgba(0, 0, 0, 0.06);
+  --border-color: var(--line);
   --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--primary-color);
 }
 
 /* NAVBAR CONTAINER */
@@ -26,14 +43,15 @@
 .navbar.scrolled {
   padding: 0;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-  background: rgba(255, 255, 255, 0.98);
+  background: color-mix(in srgb, var(--navbar-bg) 97%, transparent);
   backdrop-filter: blur(10px);
 }
 
 .nav-container {
   max-width: 2000px;
   margin: 0 auto;
-  padding: 0 15px; /* Kenarlardan hafif iç boşluk */
+  padding: 0 24px;
+  gap: 24px;
   height: var(--navbar-height);
   display: flex;
   justify-content: space-between; /* Logo sol, linkler sağ */
@@ -48,6 +66,13 @@
   text-decoration: none;
   transition: transform 0.3s ease, filter 0.3s ease;
   flex-shrink: 0; /* Logo küçülmez */
+}
+
+/* Logo görselleri beyaz zeminli */
+[data-theme="dark"] .nav-logo {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
 }
 
 .nav-logo img {
@@ -69,9 +94,9 @@
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: clamp(12px, calc((100vw - 1160px) * 0.12), 22px);
   flex-shrink: 0;
-  margin-left: auto; /* ← Bu satır linkleri en sağa iter */
+  margin-left: auto; /* linkleri sağa iter */
 }
 
 .nav-auth-link {
@@ -101,7 +126,7 @@
   padding: 8px;
   border-radius: 14px;
   border: 1px solid rgba(0, 0, 0, 0.08);
-  background: rgba(255, 255, 255, 0.98);
+  background: var(--card-bg);
   box-shadow: 0 18px 45px rgba(0, 0, 0, 0.14);
   opacity: 0;
   transform: translateY(-6px);
@@ -149,14 +174,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--line);
+  background: var(--card-bg);
 }
 
 .nav-auth-icon svg {
   width: 16px;
   height: 16px;
-  color: rgba(0, 0, 0, 0.7);
+  color: var(--heading);
 }
 
 .nav-auth-text {
@@ -492,7 +517,8 @@
 }
 
 /* RESPONSIVE - TABLET & MOBILE */
-@media (max-width: 900px) {
+/* On menü öğesi 1280px altında sığmadığı için hamburger menüye geçilir */
+@media (max-width: 1279px) {
   .nav-container {
     padding: 0 20px;
     height: 75px;

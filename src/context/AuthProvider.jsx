@@ -2,116 +2,78 @@ import { useEffect, useMemo, useState } from "react";
 import { hasSupabaseEnv, supabase } from "../lib/supabaseClient";
 import { AuthContext } from "./AuthContext";
 
+const DEMO_KEY = "savtek-demo-role";
+const DEMO_USER = { id: "local", email: "admin@local" };
+
+// Demo girişi yalnızca Supabase bağlı değilken çalışır; o durumda veriler ziyaretçinin kendi tarayıcısındadır.
+const readDemoRole = () => (hasSupabaseEnv ? null : localStorage.getItem(DEMO_KEY));
+
 export function AuthProvider({ children }) {
+  const [demoRole, setDemoRole] = useState(readDemoRole);
   const [session, setSession] = useState(null);
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [demoRole, setDemoRole] = useState(() => {
-    try {
-      return localStorage.getItem("savtek-demo-role") || null;
-    } catch {
-      return null;
-    }
-  });
+  const [profile, setProfile] = useState(null);
+  const [starting, setStarting] = useState(hasSupabaseEnv);
+
+  const userId = session?.user?.id;
+  const role = profile && profile.userId === userId ? profile.role : null;
+  // Rol gelmeden karar verilirse admin, girişten hemen sonra panele geri atılır
+  const loading = starting || Boolean(userId && !role);
 
   useEffect(() => {
-    const syncDemoRole = () => {
-      try {
-        setDemoRole(localStorage.getItem("savtek-demo-role") || null);
-      } catch {
-        setDemoRole(null);
-      }
-    };
+    if (!hasSupabaseEnv) return undefined;
 
-    window.addEventListener("storage", syncDemoRole);
-    window.addEventListener("savtek-auth", syncDemoRole);
-    return () => {
-      window.removeEventListener("storage", syncDemoRole);
-      window.removeEventListener("savtek-auth", syncDemoRole);
-    };
+    supabase.auth.getSession().then(({ data }) => {
+      setSession(data.session ?? null);
+      setStarting(false);
+    });
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, next) => {
+      setSession(next ?? null);
+    });
+    return () => subscription.unsubscribe();
   }, []);
 
   useEffect(() => {
-    if (!hasSupabaseEnv || !supabase) {
-      setSession(null);
-      setUser(demoRole === "admin" ? { id: "local", email: "admin@local" } : null);
-      setLoading(false);
-      return undefined;
-    }
-
-    let mounted = true;
-
-    supabase.auth
-      .getSession()
-      .then(({ data, error }) => {
-        if (!mounted) return;
-        if (error) {
-          setSession(null);
-          setUser(null);
-        } else {
-          setSession(data.session ?? null);
-          setUser(data.session?.user ?? null);
-        }
-        setLoading(false);
-      })
-      .catch(() => {
-        if (!mounted) return;
-        setSession(null);
-        setUser(null);
-        setLoading(false);
-      });
-
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, nextSession) => {
-      if (!mounted) return;
-      setSession(nextSession ?? null);
-      setUser(nextSession?.user ?? null);
-      setLoading(false);
+    if (!userId) return undefined;
+    let current = true;
+    supabase.from("profiles").select("role").eq("user_id", userId).maybeSingle().then(({ data }) => {
+      if (current) setProfile({ userId, role: data?.role ?? "member" });
     });
+    return () => { current = false; };
+  }, [userId]);
 
-    return () => {
-      mounted = false;
-      subscription?.unsubscribe();
+  const value = useMemo(() => {
+    const setDemo = (next) => {
+      if (next) localStorage.setItem(DEMO_KEY, next);
+      else localStorage.removeItem(DEMO_KEY);
+      setDemoRole(next);
     };
-  }, [demoRole]);
 
-  const value = useMemo(
-    () => ({
+    return {
       session,
-      user,
+      user: hasSupabaseEnv ? session?.user ?? null : demoRole === "admin" ? DEMO_USER : null,
+      isAdmin: hasSupabaseEnv ? role === "admin" : demoRole === "admin",
       loading,
       hasSupabaseEnv,
       demoRole,
-      signInWithPassword: (email, password) => {
-        if (!supabase) {
-          const adminPass = import.meta.env.VITE_ADMIN_PASSWORD;
-          if (adminPass && password === adminPass) {
-            localStorage.setItem("savtek-demo-role", "admin");
-            window.dispatchEvent(new Event("savtek-auth"));
-            return Promise.resolve({ data: { user: { id: "local", email }, session: {} }, error: null });
-          }
-          return Promise.resolve({ data: null, error: new Error("Hatalı e-posta veya şifre.") });
+      signInWithPassword: async (email, password) => {
+        if (hasSupabaseEnv) return supabase.auth.signInWithPassword({ email, password });
+        if (password === (import.meta.env.VITE_ADMIN_PASSWORD || "admin123")) {
+          setDemo("admin");
+          return { error: null };
         }
-        return supabase.auth.signInWithPassword({ email, password });
-      },
-      clearDemoSession: () => {
-        try {
-          localStorage.removeItem("savtek-demo-role");
-          window.dispatchEvent(new Event("savtek-auth"));
-        } catch {
-          // ignore
+        if (email === "kaptan" && password === "kaptan123") {
+          setDemo("captain");
+          return { error: null };
         }
+        return { error: new Error("Hatalı e-posta veya şifre.") };
       },
-      signOut: () => {
-        if (!supabase) {
-          return Promise.resolve({ error: null });
-        }
-        return supabase.auth.signOut();
+      signOut: async () => {
+        if (hasSupabaseEnv) return supabase.auth.signOut();
+        setDemo(null);
+        return { error: null };
       },
-    }),
-    [demoRole, loading, session, user]
-  );
+    };
+  }, [demoRole, loading, role, session]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
