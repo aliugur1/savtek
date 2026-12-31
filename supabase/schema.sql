@@ -63,6 +63,8 @@ create or replace function public.current_user_role()
 returns text
 language sql
 stable
+security definer
+set search_path = public
 as $$
   select coalesce((select role from public.profiles where user_id = auth.uid()), 'anonymous');
 $$;
@@ -71,6 +73,8 @@ create or replace function public.current_team_id()
 returns uuid
 language sql
 stable
+security definer
+set search_path = public
 as $$
   select (select team_id from public.profiles where user_id = auth.uid());
 $$;
@@ -79,6 +83,8 @@ create or replace function public.is_admin()
 returns boolean
 language sql
 stable
+security definer
+set search_path = public
 as $$
   select public.current_user_role() = 'admin';
 $$;
@@ -103,21 +109,15 @@ create policy "profiles_read_own" on public.profiles
 for select
 using (auth.uid() = user_id);
 
+-- Üye kendi rolünü yazamaz; aksi halde herkes kendini admin yapabilirdi.
 drop policy if exists "profiles_upsert_own" on public.profiles;
-create policy "profiles_upsert_own" on public.profiles
-for insert
-with check (auth.uid() = user_id);
-
 drop policy if exists "profiles_update_own" on public.profiles;
-create policy "profiles_update_own" on public.profiles
-for update
-using (auth.uid() = user_id)
-with check (auth.uid() = user_id);
 
 drop policy if exists "profiles_admin" on public.profiles;
 create policy "profiles_admin" on public.profiles
-for select
-using (public.is_admin());
+for all
+using (public.is_admin())
+with check (public.is_admin());
 
 drop policy if exists "team_members_read" on public.team_members;
 create policy "team_members_read" on public.team_members
@@ -319,7 +319,7 @@ create table if not exists public.site_projects (
 create table if not exists public.site_gallery (
   id text primary key default gen_random_uuid()::text,
   title text,
-  desc text,
+  "desc" text,
   img text not null,
   category text,
   sort_order integer default 999,
@@ -345,39 +345,61 @@ alter table public.site_gallery enable row level security;
 alter table public.site_logs enable row level security;
 alter table public.site_settings enable row level security;
 
+drop policy if exists "site_teams_read" on public.site_teams;
 create policy "site_teams_read" on public.site_teams for select using (true);
+drop policy if exists "site_teams_write" on public.site_teams;
 create policy "site_teams_write" on public.site_teams for all using (public.is_admin()) with check (public.is_admin());
 
+drop policy if exists "site_events_read" on public.site_events;
 create policy "site_events_read" on public.site_events for select using (true);
+drop policy if exists "site_events_write" on public.site_events;
 create policy "site_events_write" on public.site_events for all using (public.is_admin()) with check (public.is_admin());
 
+drop policy if exists "site_ekip_read" on public.site_ekip;
 create policy "site_ekip_read" on public.site_ekip for select using (true);
+drop policy if exists "site_ekip_write" on public.site_ekip;
 create policy "site_ekip_write" on public.site_ekip for all using (public.is_admin()) with check (public.is_admin());
 
+drop policy if exists "site_sponsors_read" on public.site_sponsors;
 create policy "site_sponsors_read" on public.site_sponsors for select using (true);
+drop policy if exists "site_sponsors_write" on public.site_sponsors;
 create policy "site_sponsors_write" on public.site_sponsors for all using (public.is_admin()) with check (public.is_admin());
 
+drop policy if exists "site_announcements_read" on public.site_announcements;
 create policy "site_announcements_read" on public.site_announcements for select using (true);
+drop policy if exists "site_announcements_write" on public.site_announcements;
 create policy "site_announcements_write" on public.site_announcements for all using (public.is_admin()) with check (public.is_admin());
 
-create policy "site_applications_insert" on public.site_applications for insert with check (true);
+drop policy if exists "site_applications_insert" on public.site_applications;
+create policy "site_applications_insert" on public.site_applications for insert
+with check (public.is_admin() or (status = 'beklemede' and notes is null));
+drop policy if exists "site_applications_read" on public.site_applications;
 create policy "site_applications_read" on public.site_applications for select using (public.is_admin());
+drop policy if exists "site_applications_update" on public.site_applications;
 create policy "site_applications_update" on public.site_applications for update using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "site_applications_delete" on public.site_applications;
 create policy "site_applications_delete" on public.site_applications for delete using (public.is_admin());
 
+drop policy if exists "site_projects_read" on public.site_projects;
 create policy "site_projects_read" on public.site_projects for select using (true);
+drop policy if exists "site_projects_write" on public.site_projects;
 create policy "site_projects_write" on public.site_projects for all using (public.is_admin()) with check (public.is_admin());
 
+drop policy if exists "site_gallery_read" on public.site_gallery;
 create policy "site_gallery_read" on public.site_gallery for select using (true);
+drop policy if exists "site_gallery_write" on public.site_gallery;
 create policy "site_gallery_write" on public.site_gallery for all using (public.is_admin()) with check (public.is_admin());
 
+drop policy if exists "site_logs_write" on public.site_logs;
 create policy "site_logs_write" on public.site_logs for insert with check (public.is_admin());
+drop policy if exists "site_logs_read" on public.site_logs;
 create policy "site_logs_read" on public.site_logs for select using (public.is_admin());
 
+drop policy if exists "site_settings_read" on public.site_settings;
 create policy "site_settings_read" on public.site_settings for select using (true);
+drop policy if exists "site_settings_write" on public.site_settings;
 create policy "site_settings_write" on public.site_settings for all using (public.is_admin()) with check (public.is_admin());
 
-alter table storage.objects enable row level security;
 
 drop policy if exists "team_docs_select" on storage.objects;
 create policy "team_docs_select" on storage.objects
@@ -422,3 +444,42 @@ using (
     or split_part(name, '/', 2)::uuid = public.current_team_id()
   )
 );
+
+-- ─── Takım belgeleri (PDF) ──────────────────────────────────────────────────
+
+create table if not exists public.site_documents (
+  id text primary key default gen_random_uuid()::text,
+  title text not null,
+  year text not null,
+  file_name text not null,
+  size integer not null,
+  storage_path text not null,
+  created_at timestamptz default now()
+);
+
+alter table public.site_documents enable row level security;
+
+drop policy if exists "site_documents_read" on public.site_documents;
+create policy "site_documents_read" on public.site_documents for select to authenticated using (true);
+
+drop policy if exists "site_documents_write" on public.site_documents;
+create policy "site_documents_write" on public.site_documents for all using (public.is_admin()) with check (public.is_admin());
+
+insert into storage.buckets (id, name, public)
+values ('site-documents', 'site-documents', false)
+on conflict (id) do nothing;
+
+drop policy if exists "site_docs_select" on storage.objects;
+create policy "site_docs_select" on storage.objects
+for select to authenticated
+using (bucket_id = 'site-documents');
+
+drop policy if exists "site_docs_insert" on storage.objects;
+create policy "site_docs_insert" on storage.objects
+for insert
+with check (bucket_id = 'site-documents' and public.is_admin());
+
+drop policy if exists "site_docs_delete" on storage.objects;
+create policy "site_docs_delete" on storage.objects
+for delete
+using (bucket_id = 'site-documents' and public.is_admin());
